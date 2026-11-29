@@ -85,7 +85,7 @@
 
   <span class="badge">Where the votes are</span>
   <h1>How Ecuador voted <span class="g">in 2025</span></h1>
-  <p class="lead">Province-by-province results of the April 2025 runoff between Daniel Noboa and Luisa Gonz&aacute;lez, from the preliminary count of 14 April (final CNE numbers can differ by a few tenths of a point). First-round results by candidate, including Luis Felipe Tiller&iacute;a, are the next addition.</p>
+  <p class="lead">Province-by-province results of the April 2025 runoff between Daniel Noboa and Luisa Gonz&aacute;lez, from the preliminary count of 14 April (final CNE numbers can differ by a few tenths of a point). First-round results by candidate, including Luis Felipe Tiller&iacute;a, are on the <a href="first-round.html" style="color:#4da3ff">first-round page</a>.</p>
 
   <div class="divider"><span>The first round</span></div>
   <div class="card">
@@ -101,7 +101,7 @@
   <div class="card">
     <p class="hint">Positive means Noboa won the province, negative means Gonz&aacute;lez won it. The size of the bar is the winner's lead in percentage points.</p>
     <div class="legend"><span><i style="background:#4da3ff"></i>Noboa</span><span><i style="background:#ff8fa3"></i>Gonz&aacute;lez</span></div>
-    <canvas id="chart" height="640"></canvas>
+    <div style="position:relative;height:640px"><canvas id="chart"></canvas></div>
   </div>
 
   <div class="divider"><span>By region</span></div>
@@ -227,7 +227,7 @@ function renderChart() {
     },
     options: {
       indexAxis: "y",
-      maintainAspectRatio: true,
+      maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
         tooltip: { callbacks: { label: ctx => (ctx.parsed.x > 0 ? "Noboa +" : "Gonz\u00e1lez +") + Math.abs(ctx.parsed.x).toFixed(2) + " points" } }

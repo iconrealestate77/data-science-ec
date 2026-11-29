@@ -1,0 +1,201 @@
+{
+  "updated": "2026-11-29T17:22:01.959857+00:00",
+  "source": "Wikipedia annex of the 2025 Ecuadorian presidential election results (cites CNE data)",
+  "candidates": [
+    "Daniel Noboa",
+    "Luisa González"
+  ],
+  "provinces": [
+    {
+      "name": "Azuay",
+      "candidates": {
+        "Daniel Noboa": 62.71,
+        "Luisa González": 37.29
+      }
+    },
+    {
+      "name": "Bolívar",
+      "candidates": {
+        "Daniel Noboa": 67.71,
+        "Luisa González": 32.29
+      }
+    },
+    {
+      "name": "Cañar",
+      "candidates": {
+        "Daniel Noboa": 63.58,
+        "Luisa González": 36.42
+      }
+    },
+    {
+      "name": "Carchi",
+      "candidates": {
+        "Daniel Noboa": 61.07,
+        "Luisa González": 38.93
+      }
+    },
+    {
+      "name": "Chimborazo",
+      "candidates": {
+        "Daniel Noboa": 70.43,
+        "Luisa González": 29.57
+      }
+    },
+    {
+      "name": "Cotopaxi",
+      "candidates": {
+        "Daniel Noboa": 62.49,
+        "Luisa González": 37.51
+      }
+    },
+    {
+      "name": "El Oro",
+      "candidates": {
+        "Daniel Noboa": 52.38,
+        "Luisa González": 47.62
+      }
+    },
+    {
+      "name": "Esmeraldas",
+      "candidates": {
+        "Daniel Noboa": 48.34,
+        "Luisa González": 51.66
+      }
+    },
+    {
+      "name": "Galápagos",
+      "candidates": {
+        "Daniel Noboa": 65.02,
+        "Luisa González": 34.98
+      }
+    },
+    {
+      "name": "Guayas",
+      "candidates": {
+        "Daniel Noboa": 52.29,
+        "Luisa González": 47.71
+      }
+    },
+    {
+      "name": "Imbabura",
+      "candidates": {
+        "Daniel Noboa": 52.81,
+        "Luisa González": 47.19
+      }
+    },
+    {
+      "name": "Loja",
+      "candidates": {
+        "Daniel Noboa": 67.93,
+        "Luisa González": 32.07
+      }
+    },
+    {
+      "name": "Los Ríos",
+      "candidates": {
+        "Daniel Noboa": 43.51,
+        "Luisa González": 56.49
+      }
+    },
+    {
+      "name": "Manabí",
+      "candidates": {
+        "Daniel Noboa": 36.55,
+        "Luisa González": 63.45
+      }
+    },
+    {
+      "name": "Morona Santiago",
+      "candidates": {
+        "Daniel Noboa": 71.35,
+        "Luisa González": 28.65
+      }
+    },
+    {
+      "name": "Napo",
+      "candidates": {
+        "Daniel Noboa": 73.07,
+        "Luisa González": 26.93
+      }
+    },
+    {
+      "name": "Orellana",
+      "candidates": {
+        "Daniel Noboa": 51.75,
+        "Luisa González": 48.25
+      }
+    },
+    {
+      "name": "Pastaza",
+      "candidates": {
+        "Daniel Noboa": 75.4,
+        "Luisa González": 24.6
+      }
+    },
+    {
+      "name": "Pichincha",
+      "candidates": {
+        "Daniel Noboa": 62.11,
+        "Luisa González": 37.89
+      }
+    },
+    {
+      "name": "Santa Elena",
+      "candidates": {
+        "Daniel Noboa": 46.54,
+        "Luisa González": 53.46
+      }
+    },
+    {
+      "name": "Santo Domingo de los Tsáchilas",
+      "candidates": {
+        "Daniel Noboa": 55.07,
+        "Luisa González": 44.93
+      }
+    },
+    {
+      "name": "Sucumbíos",
+      "candidates": {
+        "Daniel Noboa": 41.47,
+        "Luisa González": 58.53
+      }
+    },
+    {
+      "name": "Tungurahua",
+      "candidates": {
+        "Daniel Noboa": 78.55,
+        "Luisa González": 21.45
+      }
+    },
+    {
+      "name": "Zamora Chinchipe",
+      "candidates": {
+        "Daniel Noboa": 71.22,
+        "Luisa González": 28.78
+      }
+    }
+  ],
+  "abroad": [
+    {
+      "name": "América Latina, El Caribe y África",
+      "candidates": {
+        "Daniel Noboa": 69.82,
+        "Luisa González": 30.18
+      }
+    },
+    {
+      "name": "Estados Unidos y Canadá",
+      "candidates": {
+        "Daniel Noboa": 67.06,
+        "Luisa González": 32.94
+      }
+    },
+    {
+      "name": "Europa, Asia y Oceanía",
+      "candidates": {
+        "Daniel Noboa": 56.74,
+        "Luisa González": 43.26
+      }
+    }
+  ]
+}

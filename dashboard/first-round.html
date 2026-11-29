@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Round by Province - Ecuador Opinion Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #050816; --card: #0a1226; --border: #17325a; --text: #cfe6ff; --muted: #7f9cc4;
+    --accent: #4da3ff; --gold: #ffd166; --glow: rgba(77, 163, 255, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(77,163,255,0.12), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 40px; }
+  .top { display: flex; align-items: center; padding: 26px 0 8px; gap: 16px; }
+  .logo { font-family: "Michroma", sans-serif; font-size: 34px; color: var(--accent); text-shadow: 0 0 18px var(--glow); }
+  .vline { width: 1px; height: 38px; background: var(--border); }
+  .brand { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.7; }
+  .back { margin-left: auto; color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 10px 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .badge {
+    display: inline-block; margin-top: 34px; padding: 14px 26px; border: 1px solid var(--accent); color: var(--accent);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(77,163,255,0.12);
+  }
+  h1 { margin: 30px 0 0; font-weight: 500; line-height: 1.02; font-size: clamp(38px, 9vw, 66px); letter-spacing: -0.05em; }
+  h1 .g { color: var(--accent); }
+  .lead { margin: 24px 0 0; max-width: 680px; color: var(--muted); font-size: 18px; line-height: 1.55; }
+  .picker { margin-top: 30px; }
+  select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 0; padding: 14px 18px;
+    font-family: "JetBrains Mono", monospace; font-size: 14px; letter-spacing: 0.06em; max-width: 100%;
+  }
+  .updated { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .err { color: #ff8a8a; }
+  .divider { display: flex; align-items: center; gap: 22px; margin: 56px 0 22px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .divider span { color: var(--accent); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; white-space: nowrap; }
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 14px; max-width: 720px; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 24px; }
+  .card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .card-head .idx { color: var(--muted); }
+  .card-head .tagr { color: var(--gold); }
+  .card h2 { margin: 0 0 10px; font-weight: 500; font-size: 24px; letter-spacing: -0.03em; }
+  .card p.desc { margin: 0 0 10px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .card p.desc:last-child { margin-bottom: 0; }
+  .grid4 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .grid4 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .grid4 { grid-template-columns: repeat(4, 1fr); } }
+  .stat { border: 1px solid var(--border); background: var(--card); padding: 18px; }
+  .stat .l { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .stat .n { margin: 10px 0 8px; font-size: clamp(24px, 5vw, 34px); font-weight: 500; letter-spacing: -0.03em; color: var(--accent); line-height: 1.1; }
+  .stat .s { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 500; color: var(--muted); font-size: 13px; }
+  .num { text-align: right; white-space: nowrap; }
+  td.sel { color: var(--gold); font-weight: 500; }
+  footer { margin: 60px 0 10px; text-align: center; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">EC</div>
+    <div class="vline"></div>
+    <div class="brand">Opinion<br>Intelligence</div>
+    <a class="back" href="./">&larr; Dashboard</a>
+  </div>
+
+  <span class="badge">First round 2025</span>
+  <h1>Who got the votes, <span class="g">province by province</span></h1>
+  <p class="lead">Official first-round percentages for each of the 16 candidates, by province and abroad. Pick a candidate to see where their votes came from.</p>
+  <div class="picker"><select id="cand"></select></div>
+  <div class="updated" id="updated">Loading data...</div>
+
+  <div class="divider"><span>Summary</span></div>
+  <div class="grid4" id="stats"></div>
+  <div id="forme" class="card" style="display:none; margin-top:16px;">
+    <div class="card-head"><span class="idx">Reading this</span><span class="tagr">Our candidate</span></div>
+    <p class="desc" id="forme1"></p>
+    <p class="desc">There is no province where he already has a base to build from. That is useful to know: the places to start should be chosen for other reasons, such as the number of voters, how close the race was, how many voters chose neither bloc (blank and null votes), and where he has real people and contacts.</p>
+  </div>
+
+  <div class="divider"><span>By province</span></div>
+  <div class="card">
+    <p class="hint">Percentage of valid votes in each province, highest first.</p>
+    <div style="position:relative; height:640px;"><canvas id="chart"></canvas></div>
+  </div>
+
+  <div class="divider"><span>Table</span></div>
+  <div class="card">
+    <div class="tw">
+      <table>
+        <thead><tr><th class="num">#</th><th>Province</th><th>Region</th><th class="num" id="selh">Selected</th><th class="num">Noboa</th><th class="num">Gonz&aacute;lez</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><span>Abroad</span></div>
+  <div class="card">
+    <div class="tw">
+      <table>
+        <thead><tr><th>Area</th><th class="num">Selected</th><th class="num">Noboa</th><th class="num">Gonz&aacute;lez</th></tr></thead>
+        <tbody id="abroad"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><span>Source</span></div>
+  <div class="card">
+    <p class="desc">Percentages come from the Wikipedia annex of the 2025 presidential results, which cites CNE data. Check any number you plan to quote publicly against the official CNE results.</p>
+  </div>
+
+  <footer>Ecuador Opinion Intelligence</footer>
+</div>
+
+<script>
+const HIGHLIGHT = "Luis Felipe Tillería";
+const REGION = {
+  "El Oro": "Costa", "Esmeraldas": "Costa", "Guayas": "Costa", "Los Ríos": "Costa", "Manabí": "Costa",
+  "Santa Elena": "Costa", "Santo Domingo de los Tsáchilas": "Costa",
+  "Azuay": "Sierra", "Bolívar": "Sierra", "Cañar": "Sierra", "Carchi": "Sierra", "Chimborazo": "Sierra",
+  "Cotopaxi": "Sierra", "Imbabura": "Sierra", "Loja": "Sierra", "Pichincha": "Sierra", "Tungurahua": "Sierra",
+  "Morona Santiago": "Amazonía", "Napo": "Amazonía", "Orellana": "Amazonía", "Pastaza": "Amazonía",
+  "Sucumbíos": "Amazonía", "Zamora Chinchipe": "Amazonía", "Galápagos": "Insular"
+};
+let DATA = null;
+let chart = null;
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function isHL(name) { return norm(name) === norm(HIGHLIGHT); }
+function fmt(v) { return typeof v === "number" ? v.toFixed(2) + "%" : "-"; }
+
+function addStat(box, label, value, sub) {
+  const s = el("div", undefined, "stat");
+  s.appendChild(el("div", label, "l"));
+  s.appendChild(el("div", value, "n"));
+  s.appendChild(el("div", sub, "s"));
+  box.appendChild(s);
+}
+
+function render(name) {
+  const noboa = DATA.candidates.find(c => norm(c).indexOf("noboa") !== -1);
+  const gonz = DATA.candidates.find(c => norm(c).indexOf("luisa") !== -1);
+  const rows = DATA.provinces
+    .filter(p => typeof p.candidates[name] === "number")
+    .map(p => ({ name: p.name, region: REGION[p.name] || "", v: p.candidates[name], n: p.candidates[noboa], g: p.candidates[gonz] }))
+    .sort((a, b) => b.v - a.v);
+  if (!rows.length) return;
+
+  const avg = rows.reduce((s, r) => s + r.v, 0) / rows.length;
+  const hi = rows[0], lo = rows[rows.length - 1];
+
+  const box = document.getElementById("stats");
+  box.textContent = "";
+  addStat(box, "Average across provinces", avg.toFixed(2) + "%", "Simple average, not weighted by voters");
+  addStat(box, "Strongest province", hi.name, fmt(hi.v));
+  addStat(box, "Weakest province", lo.name, fmt(lo.v));
+  addStat(box, "Spread", (hi.v - lo.v).toFixed(2) + " pts", "Between strongest and weakest");
+
+  const forme = document.getElementById("forme");
+  if (isHL(name)) {
+    forme.style.display = "block";
+    document.getElementById("forme1").textContent =
+      "His best province was " + hi.name + " (" + fmt(hi.v) + ") and his weakest was " + lo.name + " (" + fmt(lo.v) +
+      "), a spread of only " + (hi.v - lo.v).toFixed(2) + " points.";
+  } else {
+    forme.style.display = "none";
+  }
+
+  const color = isHL(name) ? "#ffd166" : "#4da3ff";
+  Chart.defaults.font.family = '"JetBrains Mono", monospace';
+  Chart.defaults.color = "#7f9cc4";
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: { labels: rows.map(r => r.name), datasets: [{ data: rows.map(r => r.v), backgroundColor: color, borderRadius: 0 }] },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ctx.parsed.x.toFixed(2) + "%" } }
+      },
+      scales: {
+        x: { min: 0, grid: { color: "#17325a" }, ticks: { color: "#7f9cc4", callback: v => v + "%" } },
+        y: { grid: { display: false }, ticks: { color: "#cfe6ff", font: { size: 11 } } }
+      }
+    }
+  });
+
+  document.getElementById("selh").textContent = name.split(" ").slice(-1)[0];
+  const body = document.getElementById("tbody");
+  body.textContent = "";
+  rows.forEach((r, i) => {
+    const tr = document.createElement("tr");
+    tr.appendChild(el("td", String(i + 1), "num"));
+    tr.appendChild(el("td", r.name));
+    tr.appendChild(el("td", r.region));
+    tr.appendChild(el("td", fmt(r.v), "num sel"));
+    tr.appendChild(el("td", fmt(r.n), "num"));
+    tr.appendChild(el("td", fmt(r.g), "num"));
+    body.appendChild(tr);
+  });
+
+  const ab = document.getElementById("abroad");
+  ab.textContent = "";
+  DATA.abroad.forEach(a => {
+    const tr = document.createElement("tr");
+    tr.appendChild(el("td", a.name));
+    tr.appendChild(el("td", fmt(a.candidates[name]), "num sel"));
+    tr.appendChild(el("td", fmt(a.candidates[noboa]), "num"));
+    tr.appendChild(el("td", fmt(a.candidates[gonz]), "num"));
+    ab.appendChild(tr);
+  });
+}
+
+async function main() {
+  try {
+    const res = await fetch("./first_round.json?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+    document.getElementById("updated").textContent = DATA.provinces.length + " provinces / " + DATA.candidates.length + " candidates";
+    const sel = document.getElementById("cand");
+    DATA.candidates.forEach(c => { const o = el("option", c); o.value = c; sel.appendChild(o); });
+    const hl = DATA.candidates.find(c => isHL(c));
+    sel.value = hl || DATA.candidates[0];
+    sel.addEventListener("change", () => render(sel.value));
+    render(sel.value);
+  } catch (err) {
+    const p = document.getElementById("updated");
+    p.textContent = "Could not load data: " + err.message;
+    p.className = "updated err";
+  }
+}
+main();
+</script>
+</body>
+</html>
