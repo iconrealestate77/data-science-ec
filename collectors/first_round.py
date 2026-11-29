@@ -63,13 +63,14 @@ def main():
     for df in tables:
         df = flatten(df)
         head = str(df.columns[0]).strip().lower()
-        if head.startswith("provincias"):
+        wide = df.shape[1] >= 10
+        if head.startswith("provincias") and wide and not provinces:
             provinces = table_rows(df)
             candidates = [tidy(c) for c in df.columns[1:]]
-        elif head.startswith("regiones"):
+        elif head.startswith("regiones") and wide and not abroad:
             abroad = table_rows(df)
-    if len(provinces) != 24:
-        print("Expected 24 provinces but found", len(provinces), "- nothing was written.")
+    if len(provinces) != 24 or len(candidates) < 10:
+        print("Unexpected data:", len(provinces), "provinces and", len(candidates), "candidates - nothing was written.")
         sys.exit(1)
     out = {
         "updated": datetime.now(timezone.utc).isoformat(),

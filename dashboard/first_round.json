@@ -1,177 +1,527 @@
 {
-  "updated": "2026-11-29T17:23:26.932004+00:00",
+  "updated": "2026-11-29T17:25:18.827692+00:00",
   "source": "Wikipedia annex of the 2025 Ecuadorian presidential election results (cites CNE data)",
   "candidates": [
     "Daniel Noboa",
-    "Luisa González"
+    "Luisa González",
+    "Leonidas Iza",
+    "Andrea González",
+    "Henry Kronfle",
+    "Pedro Granja",
+    "Jimmy Jairala",
+    "Jorge Escala",
+    "Henry Cucalón",
+    "Luis Felipe Tillería",
+    "Francesco Tabbachi",
+    "Carlos Rabascall",
+    "Victor Araus",
+    "Enrique Gomez",
+    "Juan Cueva",
+    "Iván Saquicela"
   ],
   "provinces": [
     {
       "name": "Azuay",
       "candidates": {
-        "Daniel Noboa": 62.71,
-        "Luisa González": 37.29
+        "Daniel Noboa": 45.93,
+        "Luisa González": 38.61,
+        "Leonidas Iza": 6.62,
+        "Andrea González": 4.89,
+        "Henry Kronfle": 0.37,
+        "Pedro Granja": 0.74,
+        "Jimmy Jairala": 0.28,
+        "Jorge Escala": 0.42,
+        "Henry Cucalón": 0.34,
+        "Luis Felipe Tillería": 0.3,
+        "Francesco Tabbachi": 0.23,
+        "Carlos Rabascall": 0.34,
+        "Victor Araus": 0.18,
+        "Enrique Gomez": 0.22,
+        "Juan Cueva": 0.21,
+        "Iván Saquicela": 0.32
       }
     },
     {
       "name": "Bolívar",
       "candidates": {
-        "Daniel Noboa": 67.71,
-        "Luisa González": 32.29
+        "Daniel Noboa": 48.53,
+        "Luisa González": 28.13,
+        "Leonidas Iza": 17.58,
+        "Andrea González": 2.64,
+        "Henry Kronfle": 0.4,
+        "Pedro Granja": 0.46,
+        "Jimmy Jairala": 0.16,
+        "Jorge Escala": 0.27,
+        "Henry Cucalón": 0.33,
+        "Luis Felipe Tillería": 0.3,
+        "Francesco Tabbachi": 0.21,
+        "Carlos Rabascall": 0.21,
+        "Victor Araus": 0.21,
+        "Enrique Gomez": 0.28,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.14
       }
     },
     {
       "name": "Cañar",
       "candidates": {
-        "Daniel Noboa": 63.58,
-        "Luisa González": 36.42
+        "Daniel Noboa": 45.84,
+        "Luisa González": 34.99,
+        "Leonidas Iza": 12.39,
+        "Andrea González": 3.12,
+        "Henry Kronfle": 0.52,
+        "Pedro Granja": 0.62,
+        "Jimmy Jairala": 0.25,
+        "Jorge Escala": 0.4,
+        "Henry Cucalón": 0.38,
+        "Luis Felipe Tillería": 0.29,
+        "Francesco Tabbachi": 0.27,
+        "Carlos Rabascall": 0.21,
+        "Victor Araus": 0.19,
+        "Enrique Gomez": 0.24,
+        "Juan Cueva": 0.18,
+        "Iván Saquicela": 0.12
       }
     },
     {
       "name": "Carchi",
       "candidates": {
-        "Daniel Noboa": 61.07,
-        "Luisa González": 38.93
+        "Daniel Noboa": 49.41,
+        "Luisa González": 39.23,
+        "Leonidas Iza": 4.31,
+        "Andrea González": 3.46,
+        "Henry Kronfle": 0.21,
+        "Pedro Granja": 0.57,
+        "Jimmy Jairala": 0.24,
+        "Jorge Escala": 0.37,
+        "Henry Cucalón": 0.42,
+        "Luis Felipe Tillería": 0.39,
+        "Francesco Tabbachi": 0.29,
+        "Carlos Rabascall": 0.48,
+        "Victor Araus": 0.2,
+        "Enrique Gomez": 0.14,
+        "Juan Cueva": 0.2,
+        "Iván Saquicela": 0.1
       }
     },
     {
       "name": "Chimborazo",
       "candidates": {
-        "Daniel Noboa": 70.43,
-        "Luisa González": 29.57
+        "Daniel Noboa": 52.18,
+        "Luisa González": 24.63,
+        "Leonidas Iza": 16.97,
+        "Andrea González": 2.52,
+        "Henry Kronfle": 0.3,
+        "Pedro Granja": 0.65,
+        "Jimmy Jairala": 0.2,
+        "Jorge Escala": 0.31,
+        "Henry Cucalón": 0.35,
+        "Luis Felipe Tillería": 0.48,
+        "Francesco Tabbachi": 0.21,
+        "Carlos Rabascall": 0.41,
+        "Victor Araus": 0.23,
+        "Enrique Gomez": 0.2,
+        "Juan Cueva": 0.19,
+        "Iván Saquicela": 0.17
       }
     },
     {
       "name": "Cotopaxi",
       "candidates": {
-        "Daniel Noboa": 62.49,
-        "Luisa González": 37.51
+        "Daniel Noboa": 37.66,
+        "Luisa González": 27.75,
+        "Leonidas Iza": 29.36,
+        "Andrea González": 1.91,
+        "Henry Kronfle": 0.29,
+        "Pedro Granja": 0.44,
+        "Jimmy Jairala": 0.18,
+        "Jorge Escala": 0.64,
+        "Henry Cucalón": 0.25,
+        "Luis Felipe Tillería": 0.25,
+        "Francesco Tabbachi": 0.2,
+        "Carlos Rabascall": 0.15,
+        "Victor Araus": 0.22,
+        "Enrique Gomez": 0.32,
+        "Juan Cueva": 0.28,
+        "Iván Saquicela": 0.1
       }
     },
     {
       "name": "El Oro",
       "candidates": {
-        "Daniel Noboa": 52.38,
-        "Luisa González": 47.62
+        "Daniel Noboa": 43.86,
+        "Luisa González": 49.15,
+        "Leonidas Iza": 0.95,
+        "Andrea González": 2.64,
+        "Henry Kronfle": 0.6,
+        "Pedro Granja": 0.49,
+        "Jimmy Jairala": 0.27,
+        "Jorge Escala": 0.33,
+        "Henry Cucalón": 0.41,
+        "Luis Felipe Tillería": 0.37,
+        "Francesco Tabbachi": 0.18,
+        "Carlos Rabascall": 0.19,
+        "Victor Araus": 0.18,
+        "Enrique Gomez": 0.14,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.08
       }
     },
     {
       "name": "Esmeraldas",
       "candidates": {
-        "Daniel Noboa": 48.34,
-        "Luisa González": 51.66
+        "Daniel Noboa": 40.66,
+        "Luisa González": 52.18,
+        "Leonidas Iza": 1.19,
+        "Andrea González": 1.34,
+        "Henry Kronfle": 1.56,
+        "Pedro Granja": 0.35,
+        "Jimmy Jairala": 0.27,
+        "Jorge Escala": 0.45,
+        "Henry Cucalón": 0.52,
+        "Luis Felipe Tillería": 0.32,
+        "Francesco Tabbachi": 0.25,
+        "Carlos Rabascall": 0.19,
+        "Victor Araus": 0.29,
+        "Enrique Gomez": 0.14,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.12
       }
     },
     {
       "name": "Galápagos",
       "candidates": {
-        "Daniel Noboa": 65.02,
-        "Luisa González": 34.98
+        "Daniel Noboa": 55.06,
+        "Luisa González": 32.98,
+        "Leonidas Iza": 3.68,
+        "Andrea González": 3.96,
+        "Henry Kronfle": 2.55,
+        "Pedro Granja": 0.42,
+        "Jimmy Jairala": 0.2,
+        "Jorge Escala": 0.09,
+        "Henry Cucalón": 0.17,
+        "Luis Felipe Tillería": 0.26,
+        "Francesco Tabbachi": 0.16,
+        "Carlos Rabascall": 0.12,
+        "Victor Araus": 0.11,
+        "Enrique Gomez": 0.12,
+        "Juan Cueva": 0.08,
+        "Iván Saquicela": 0.04
       }
     },
     {
       "name": "Guayas",
       "candidates": {
-        "Daniel Noboa": 52.29,
-        "Luisa González": 47.71
+        "Daniel Noboa": 43.59,
+        "Luisa González": 48.54,
+        "Leonidas Iza": 0.77,
+        "Andrea González": 2.34,
+        "Henry Kronfle": 1.29,
+        "Pedro Granja": 0.48,
+        "Jimmy Jairala": 0.77,
+        "Jorge Escala": 0.45,
+        "Henry Cucalón": 0.35,
+        "Luis Felipe Tillería": 0.3,
+        "Francesco Tabbachi": 0.35,
+        "Carlos Rabascall": 0.14,
+        "Victor Araus": 0.25,
+        "Enrique Gomez": 0.16,
+        "Juan Cueva": 0.13,
+        "Iván Saquicela": 0.09
       }
     },
     {
       "name": "Imbabura",
       "candidates": {
-        "Daniel Noboa": 52.81,
-        "Luisa González": 47.19
+        "Daniel Noboa": 38.42,
+        "Luisa González": 41.68,
+        "Leonidas Iza": 13.84,
+        "Andrea González": 2.57,
+        "Henry Kronfle": 0.25,
+        "Pedro Granja": 0.58,
+        "Jimmy Jairala": 0.29,
+        "Jorge Escala": 0.42,
+        "Henry Cucalón": 0.46,
+        "Luis Felipe Tillería": 0.4,
+        "Francesco Tabbachi": 0.19,
+        "Carlos Rabascall": 0.22,
+        "Victor Araus": 0.19,
+        "Enrique Gomez": 0.18,
+        "Juan Cueva": 0.17,
+        "Iván Saquicela": 0.13
       }
     },
     {
       "name": "Loja",
       "candidates": {
-        "Daniel Noboa": 67.93,
-        "Luisa González": 32.07
+        "Daniel Noboa": 55.87,
+        "Luisa González": 33.02,
+        "Leonidas Iza": 3.78,
+        "Andrea González": 4.18,
+        "Henry Kronfle": 0.33,
+        "Pedro Granja": 0.53,
+        "Jimmy Jairala": 0.26,
+        "Jorge Escala": 0.37,
+        "Henry Cucalón": 0.3,
+        "Luis Felipe Tillería": 0.32,
+        "Francesco Tabbachi": 0.14,
+        "Carlos Rabascall": 0.22,
+        "Victor Araus": 0.15,
+        "Enrique Gomez": 0.19,
+        "Juan Cueva": 0.25,
+        "Iván Saquicela": 0.09
       }
     },
     {
       "name": "Los Ríos",
       "candidates": {
-        "Daniel Noboa": 43.51,
-        "Luisa González": 56.49
+        "Daniel Noboa": 37.69,
+        "Luisa González": 55.89,
+        "Leonidas Iza": 0.83,
+        "Andrea González": 1.6,
+        "Henry Kronfle": 1.26,
+        "Pedro Granja": 0.31,
+        "Jimmy Jairala": 0.34,
+        "Jorge Escala": 0.26,
+        "Henry Cucalón": 0.46,
+        "Luis Felipe Tillería": 0.28,
+        "Francesco Tabbachi": 0.21,
+        "Carlos Rabascall": 0.14,
+        "Victor Araus": 0.25,
+        "Enrique Gomez": 0.19,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.12
       }
     },
     {
       "name": "Manabí",
       "candidates": {
-        "Daniel Noboa": 36.55,
-        "Luisa González": 63.45
+        "Daniel Noboa": 30.17,
+        "Luisa González": 63.17,
+        "Leonidas Iza": 0.52,
+        "Andrea González": 2.24,
+        "Henry Kronfle": 0.86,
+        "Pedro Granja": 0.38,
+        "Jimmy Jairala": 0.32,
+        "Jorge Escala": 0.33,
+        "Henry Cucalón": 0.49,
+        "Luis Felipe Tillería": 0.3,
+        "Francesco Tabbachi": 0.24,
+        "Carlos Rabascall": 0.23,
+        "Victor Araus": 0.25,
+        "Enrique Gomez": 0.19,
+        "Juan Cueva": 0.18,
+        "Iván Saquicela": 0.12
       }
     },
     {
       "name": "Morona Santiago",
       "candidates": {
-        "Daniel Noboa": 71.35,
-        "Luisa González": 28.65
+        "Daniel Noboa": 51.49,
+        "Luisa González": 29.9,
+        "Leonidas Iza": 12.19,
+        "Andrea González": 2.24,
+        "Henry Kronfle": 0.31,
+        "Pedro Granja": 0.43,
+        "Jimmy Jairala": 0.34,
+        "Jorge Escala": 0.46,
+        "Henry Cucalón": 0.45,
+        "Luis Felipe Tillería": 0.33,
+        "Francesco Tabbachi": 0.21,
+        "Carlos Rabascall": 0.31,
+        "Victor Araus": 0.24,
+        "Enrique Gomez": 0.67,
+        "Juan Cueva": 0.26,
+        "Iván Saquicela": 0.19
       }
     },
     {
       "name": "Napo",
       "candidates": {
-        "Daniel Noboa": 73.07,
-        "Luisa González": 26.93
-      }
-    },
-    {
-      "name": "Orellana",
-      "candidates": {
-        "Daniel Noboa": 51.75,
-        "Luisa González": 48.25
+        "Daniel Noboa": 54.91,
+        "Luisa González": 27.01,
+        "Leonidas Iza": 11.44,
+        "Andrea González": 3.42,
+        "Henry Kronfle": 0.23,
+        "Pedro Granja": 0.48,
+        "Jimmy Jairala": 0.26,
+        "Jorge Escala": 0.32,
+        "Henry Cucalón": 0.29,
+        "Luis Felipe Tillería": 0.4,
+        "Francesco Tabbachi": 0.21,
+        "Carlos Rabascall": 0.16,
+        "Victor Araus": 0.17,
+        "Enrique Gomez": 0.39,
+        "Juan Cueva": 0.13,
+        "Iván Saquicela": 0.17
       }
     },
     {
       "name": "Pastaza",
       "candidates": {
-        "Daniel Noboa": 75.4,
-        "Luisa González": 24.6
+        "Daniel Noboa": 58.71,
+        "Luisa González": 23.38,
+        "Leonidas Iza": 12.0,
+        "Andrea González": 2.47,
+        "Henry Kronfle": 0.53,
+        "Pedro Granja": 0.48,
+        "Jimmy Jairala": 0.26,
+        "Jorge Escala": 0.36,
+        "Henry Cucalón": 0.23,
+        "Luis Felipe Tillería": 0.33,
+        "Francesco Tabbachi": 0.17,
+        "Carlos Rabascall": 0.2,
+        "Victor Araus": 0.17,
+        "Enrique Gomez": 0.34,
+        "Juan Cueva": 0.25,
+        "Iván Saquicela": 0.12
       }
     },
     {
       "name": "Pichincha",
       "candidates": {
-        "Daniel Noboa": 62.11,
-        "Luisa González": 37.89
+        "Daniel Noboa": 48.44,
+        "Luisa González": 37.45,
+        "Leonidas Iza": 7.28,
+        "Andrea González": 3.42,
+        "Henry Kronfle": 0.25,
+        "Pedro Granja": 0.69,
+        "Jimmy Jairala": 0.24,
+        "Jorge Escala": 0.44,
+        "Henry Cucalón": 0.32,
+        "Luis Felipe Tillería": 0.33,
+        "Francesco Tabbachi": 0.26,
+        "Carlos Rabascall": 0.29,
+        "Victor Araus": 0.19,
+        "Enrique Gomez": 0.12,
+        "Juan Cueva": 0.18,
+        "Iván Saquicela": 0.09
+      }
+    },
+    {
+      "name": "Orellana",
+      "candidates": {
+        "Daniel Noboa": 39.54,
+        "Luisa González": 49.03,
+        "Leonidas Iza": 5.0,
+        "Andrea González": 2.28,
+        "Henry Kronfle": 0.32,
+        "Pedro Granja": 0.48,
+        "Jimmy Jairala": 0.44,
+        "Jorge Escala": 0.56,
+        "Henry Cucalón": 0.32,
+        "Luis Felipe Tillería": 0.41,
+        "Francesco Tabbachi": 0.61,
+        "Carlos Rabascall": 0.19,
+        "Victor Araus": 0.2,
+        "Enrique Gomez": 0.24,
+        "Juan Cueva": 0.17,
+        "Iván Saquicela": 0.2
       }
     },
     {
       "name": "Santa Elena",
       "candidates": {
-        "Daniel Noboa": 46.54,
-        "Luisa González": 53.46
+        "Daniel Noboa": 37.08,
+        "Luisa González": 54.51,
+        "Leonidas Iza": 1.23,
+        "Andrea González": 2.76,
+        "Henry Kronfle": 0.73,
+        "Pedro Granja": 0.66,
+        "Jimmy Jairala": 0.54,
+        "Jorge Escala": 0.4,
+        "Henry Cucalón": 0.35,
+        "Luis Felipe Tillería": 0.4,
+        "Francesco Tabbachi": 0.31,
+        "Carlos Rabascall": 0.21,
+        "Victor Araus": 0.24,
+        "Enrique Gomez": 0.23,
+        "Juan Cueva": 0.21,
+        "Iván Saquicela": 0.15
       }
     },
     {
       "name": "Santo Domingo de los Tsáchilas",
       "candidates": {
-        "Daniel Noboa": 55.07,
-        "Luisa González": 44.93
+        "Daniel Noboa": 45.69,
+        "Luisa González": 47.36,
+        "Leonidas Iza": 1.6,
+        "Andrea González": 2.22,
+        "Henry Kronfle": 0.43,
+        "Pedro Granja": 0.47,
+        "Jimmy Jairala": 0.22,
+        "Jorge Escala": 0.29,
+        "Henry Cucalón": 0.33,
+        "Luis Felipe Tillería": 0.33,
+        "Francesco Tabbachi": 0.2,
+        "Carlos Rabascall": 0.18,
+        "Victor Araus": 0.28,
+        "Enrique Gomez": 0.14,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.11
       }
     },
     {
       "name": "Sucumbíos",
       "candidates": {
-        "Daniel Noboa": 41.47,
-        "Luisa González": 58.53
+        "Daniel Noboa": 32.31,
+        "Luisa González": 58.0,
+        "Leonidas Iza": 3.88,
+        "Andrea González": 2.86,
+        "Henry Kronfle": 0.29,
+        "Pedro Granja": 0.45,
+        "Jimmy Jairala": 0.17,
+        "Jorge Escala": 0.36,
+        "Henry Cucalón": 0.3,
+        "Luis Felipe Tillería": 0.28,
+        "Francesco Tabbachi": 0.15,
+        "Carlos Rabascall": 0.12,
+        "Victor Araus": 0.15,
+        "Enrique Gomez": 0.38,
+        "Juan Cueva": 0.17,
+        "Iván Saquicela": 0.14
       }
     },
     {
       "name": "Tungurahua",
       "candidates": {
-        "Daniel Noboa": 78.55,
-        "Luisa González": 21.45
+        "Daniel Noboa": 60.98,
+        "Luisa González": 22.1,
+        "Leonidas Iza": 11.11,
+        "Andrea González": 2.55,
+        "Henry Kronfle": 0.39,
+        "Pedro Granja": 0.56,
+        "Jimmy Jairala": 0.27,
+        "Jorge Escala": 0.23,
+        "Henry Cucalón": 0.28,
+        "Luis Felipe Tillería": 0.35,
+        "Francesco Tabbachi": 0.22,
+        "Carlos Rabascall": 0.25,
+        "Victor Araus": 0.2,
+        "Enrique Gomez": 0.21,
+        "Juan Cueva": 0.17,
+        "Iván Saquicela": 0.13
       }
     },
     {
       "name": "Zamora Chinchipe",
       "candidates": {
-        "Daniel Noboa": 71.22,
-        "Luisa González": 28.78
+        "Daniel Noboa": 59.61,
+        "Luisa González": 29.13,
+        "Leonidas Iza": 5.47,
+        "Andrea González": 3.13,
+        "Henry Kronfle": 0.2,
+        "Pedro Granja": 0.58,
+        "Jimmy Jairala": 0.18,
+        "Jorge Escala": 0.28,
+        "Henry Cucalón": 0.21,
+        "Luis Felipe Tillería": 0.3,
+        "Francesco Tabbachi": 0.17,
+        "Carlos Rabascall": 0.16,
+        "Victor Araus": 0.15,
+        "Enrique Gomez": 0.15,
+        "Juan Cueva": 0.16,
+        "Iván Saquicela": 0.1
       }
     }
   ],
@@ -179,22 +529,64 @@
     {
       "name": "América Latina, El Caribe y África",
       "candidates": {
-        "Daniel Noboa": 69.82,
-        "Luisa González": 30.18
+        "Daniel Noboa": 62.02,
+        "Luisa González": 25.33,
+        "Leonidas Iza": 5.93,
+        "Andrea González": 2.58,
+        "Henry Kronfle": 0.59,
+        "Pedro Granja": 0.42,
+        "Jimmy Jairala": 0.65,
+        "Jorge Escala": 0.3,
+        "Henry Cucalón": 0.45,
+        "Luis Felipe Tillería": 0.32,
+        "Francesco Tabbachi": 0.26,
+        "Victor Araus": 0.18,
+        "Carlos Rabascall": 0.4,
+        "Enrique Gomez": 0.25,
+        "Juan Cueva": 0.26,
+        "Iván Saquicela": 0.07
       }
     },
     {
       "name": "Estados Unidos y Canadá",
       "candidates": {
-        "Daniel Noboa": 67.06,
-        "Luisa González": 32.94
+        "Daniel Noboa": 57.63,
+        "Luisa González": 33.14,
+        "Leonidas Iza": 5.47,
+        "Andrea González": 1.39,
+        "Henry Kronfle": 0.35,
+        "Pedro Granja": 0.32,
+        "Jimmy Jairala": 0.27,
+        "Jorge Escala": 0.21,
+        "Henry Cucalón": 0.23,
+        "Luis Felipe Tillería": 0.22,
+        "Francesco Tabbachi": 0.11,
+        "Victor Araus": 0.09,
+        "Carlos Rabascall": 0.22,
+        "Enrique Gomez": 0.12,
+        "Juan Cueva": 0.12,
+        "Iván Saquicela": 0.1
       }
     },
     {
       "name": "Europa, Asia y Oceanía",
       "candidates": {
-        "Daniel Noboa": 56.74,
-        "Luisa González": 43.26
+        "Daniel Noboa": 48.11,
+        "Luisa González": 43.05,
+        "Leonidas Iza": 3.92,
+        "Andrea González": 1.3,
+        "Henry Kronfle": 0.68,
+        "Pedro Granja": 0.53,
+        "Jimmy Jairala": 0.43,
+        "Jorge Escala": 0.26,
+        "Henry Cucalón": 0.27,
+        "Luis Felipe Tillería": 0.28,
+        "Francesco Tabbachi": 0.16,
+        "Victor Araus": 0.17,
+        "Carlos Rabascall": 0.3,
+        "Enrique Gomez": 0.24,
+        "Juan Cueva": 0.19,
+        "Iván Saquicela": 0.11
       }
     }
   ]
