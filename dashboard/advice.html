@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campaign Advice - Ecuador Opinion Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050816; --card: #0a1226; --border: #17325a; --text: #cfe6ff; --muted: #7f9cc4;
+    --accent: #4da3ff; --gold: #ffd166; --glow: rgba(77, 163, 255, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(77,163,255,0.12), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 40px; }
+  .top { display: flex; align-items: center; padding: 26px 0 8px; gap: 16px; }
+  .logo { font-family: "Michroma", sans-serif; font-size: 34px; color: var(--accent); text-shadow: 0 0 18px var(--glow); }
+  .vline { width: 1px; height: 38px; background: var(--border); }
+  .brand { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.7; }
+  .back { margin-left: auto; color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 10px 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .badge {
+    display: inline-block; margin-top: 34px; padding: 14px 26px; border: 1px solid var(--accent); color: var(--accent);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(77,163,255,0.12);
+  }
+  h1 { margin: 30px 0 0; font-weight: 500; line-height: 1.02; font-size: clamp(38px, 9vw, 66px); letter-spacing: -0.05em; }
+  h1 .g { color: var(--accent); }
+  .lead { margin: 24px 0 0; max-width: 680px; color: var(--muted); font-size: 18px; line-height: 1.55; }
+  .updated { margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .err { color: #ff8a8a; }
+  .divider { display: flex; align-items: center; gap: 22px; margin: 60px 0 22px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .divider span { color: var(--accent); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; white-space: nowrap; }
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 18px; max-width: 700px; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 24px; }
+  .card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .card-head .idx { color: var(--muted); }
+  .card-head .tagr { color: var(--accent); }
+  .card h2 { margin: 0 0 12px; font-weight: 500; font-size: 26px; letter-spacing: -0.03em; line-height: 1.12; }
+  .card p.desc { margin: 0 0 12px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .card p.desc:last-child { margin-bottom: 0; }
+  .ask { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.5; }
+  .ask b { display: block; margin-bottom: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .grid2, .grid3 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .grid3 { grid-template-columns: 1fr 1fr 1fr; } }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { border: 1px solid var(--border); padding: 8px 12px; font-size: 14px; color: #9dbbe3; }
+  .tag i { font-style: normal; color: var(--muted); margin-left: 6px; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 420px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 500; color: var(--muted); font-size: 13px; }
+  .num { text-align: right; white-space: nowrap; }
+  tr.hl td { background: rgba(255, 209, 102, 0.08); }
+  tr.hl td:first-child { border-left: 3px solid var(--gold); }
+  .bul { list-style: none; margin: 0; padding: 0; }
+  .bul li { padding: 12px 0 12px 22px; position: relative; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.55; color: var(--text); }
+  .bul li:last-child { border-bottom: 0; }
+  .bul li::before { content: ""; position: absolute; left: 0; top: 21px; width: 8px; height: 8px; background: var(--accent); box-shadow: 0 0 8px var(--glow); }
+  footer { margin: 60px 0 10px; text-align: center; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">EC</div>
+    <div class="vline"></div>
+    <div class="brand">Opinion<br>Intelligence</div>
+    <a class="back" href="./">&larr; Dashboard</a>
+  </div>
+
+  <span class="badge">Campaign advice</span>
+  <h1>What to say, <span class="g">and where to say it</span></h1>
+  <p class="lead">The first part of this page is calculated from the news data on the dashboard. The rest is practical campaign guidance. None of it proves what voters want, so confirm the key points with real surveys (see "How to keep learning").</p>
+  <div class="updated" id="updated">Loading data...</div>
+
+  <div class="divider"><span>What the data says</span></div>
+  <p class="hint">Calculated from news headlines about each topic. Headlines show what the media talks about, which is a first signal and not a poll of voters.</p>
+  <div class="grid3" id="worries"></div>
+  <div class="card" id="calm" style="display:none; margin-top:18px;"></div>
+
+  <div class="divider"><span>What the media talks about</span></div>
+  <p class="hint">The most repeated words in the headlines of each topic (the topic's own search words are removed). They show which stories and names dominate.</p>
+  <div class="grid2" id="words"></div>
+
+  <div class="divider"><span>Who is in the news</span></div>
+  <div class="card">
+    <p class="hint">Counted in the same headlines. They were searched by topic, not by name, so this is a rough signal. A candidate with zero mentions is simply not part of the national conversation yet.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Person</th><th class="num">Headlines</th><th class="num">Share of all</th><th class="num">Average tone</th></tr></thead>
+        <tbody id="people"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"><span>What to talk about</span></div>
+  <div class="grid2">
+    <article class="card">
+      <div class="card-head"><span class="idx">01 / 05</span><span class="tagr">EC / Message</span></div>
+      <h2>Pick three priorities, not ten</h2>
+      <p class="desc">Choose the three worries that matter most to voters (the data above points to security, power cuts, corruption and jobs). For each one, give a concrete promise, how it would work and how citizens could check the result.</p>
+      <p class="desc">Voters remember a few clear ideas. A long list sounds like every other candidate.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">02 / 05</span><span class="tagr">EC / Message</span></div>
+      <h2>Say what you would do, not only what is wrong</h2>
+      <p class="desc">News about these topics is already mostly negative, and people are tired of hearing about problems. A candidate who offers a believable plan stands out.</p>
+      <p class="desc">A simple format that works in speeches and videos: the problem in one sentence, what I will do, and by when.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">03 / 05</span><span class="tagr">EC / Message</span></div>
+      <h2>Make it local</h2>
+      <p class="desc">The coast, the highlands, the Amazon and the cities do not live the same problems. Use the same priorities, but with local examples, local names and local numbers.</p>
+      <p class="desc">When the province view is added to this platform, it will show which topics matter most in each region.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">04 / 05</span><span class="tagr">EC / Message</span></div>
+      <h2>Be known before being persuasive</h2>
+      <p class="desc">When poll numbers are low, the first job is name recognition. Pick one clear identity and repeat it: who he is, one thing he stands for, one promise.</p>
+      <p class="desc">His personal story is an asset. Test which part of it connects with people, and use that part everywhere.</p>
+    </article>
+    <article class="card" style="grid-column: 1 / -1;">
+      <div class="card-head"><span class="idx">05 / 05</span><span class="tagr">EC / Credibility</span></div>
+      <h2>Protect credibility with sourced numbers</h2>
+      <p class="desc">Always use dated numbers with a source, as this platform does. A wrong or outdated figure spreads faster than a correct one, and one exaggeration can cost more votes than a good speech wins.</p>
+    </article>
+  </div>
+
+  <div class="divider"><span>Where to be seen</span></div>
+  <div class="grid2">
+    <article class="card">
+      <div class="card-head"><span class="idx">01 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>WhatsApp</h2>
+      <p class="desc">Build opt-in groups and broadcast lists with volunteers in each canton, where people can ask questions and share short messages with friends and family. Only message people who agreed to receive it.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">02 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>Short video</h2>
+      <p class="desc">TikTok, Instagram Reels and Facebook Reels: 30 to 60 seconds, one question per video ("What would you do about power cuts?"). Look straight at the camera, answer in plain words and give one number.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">03 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>Facebook and local groups</h2>
+      <p class="desc">Facebook is still important for older voters and local communities. Use live Q&amp;A sessions, event announcements and posts in neighbourhood and town groups.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">04 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>YouTube and interviews</h2>
+      <p class="desc">Use longer videos and podcast interviews to explain the full plan, then cut them into short clips for the other channels. One long interview can become ten posts.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">05 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>Local radio and press</h2>
+      <p class="desc">Outside the big cities, local radio and regional newspapers often reach people that social media does not. Offer interviews and opinion pieces about the top worries, using the words the news is already using.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">06 / 06</span><span class="tagr">EC / Channel</span></div>
+      <h2>In person</h2>
+      <p class="desc">Town meetings, markets, universities and neighbourhood visits, with volunteers who listen and write down the questions they hear. Collect feedback, not personal data.</p>
+    </article>
+  </div>
+  <p class="hint" style="margin-top:18px;">A good rhythm is 3 to 5 posts a week, every week, with one core message repeated across channels. Steady beats occasional big bursts.</p>
+
+  <div class="divider"><span>How to keep learning</span></div>
+  <div class="grid2">
+    <article class="card">
+      <div class="card-head"><span class="idx">01 / 04</span><span class="tagr">EC / Testing</span></div>
+      <h2>A weekly review</h2>
+      <p class="desc">Every Monday, open this dashboard and check three things: which topics changed tone, whether new polls appeared, and what the media talked about most. Then choose the week's message.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">02 / 04</span><span class="tagr">EC / Testing</span></div>
+      <h2>Test two versions of every message</h2>
+      <p class="desc">Post two versions of the same idea to similar audiences and compare shares, saves and comments. Keep the version people react to and drop the other.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">03 / 04</span><span class="tagr">EC / Testing</span></div>
+      <h2>Ask people directly</h2>
+      <p class="desc">Use a short opt-in survey of 3 to 5 questions: Which problem worries you most? What would make you trust a candidate? Do you know this candidate? Where do you get your news?</p>
+      <p class="desc">This is the closest thing to "what people want to hear", and it is much better than guessing from headlines.</p>
+    </article>
+    <article class="card">
+      <div class="card-head"><span class="idx">04 / 04</span><span class="tagr">EC / Testing</span></div>
+      <h2>Do not mistake mood for votes</h2>
+      <p class="desc">Sentiment shows what people feel about a topic. Polls show who they would vote for. Use sentiment to decide what to say, and polls to check whether it is working.</p>
+    </article>
+  </div>
+
+  <div class="divider"><span>Guardrails</span></div>
+  <article class="card">
+    <div class="card-head"><span class="idx">Keep the campaign safe</span><span class="tagr">EC / Rules</span></div>
+    <ul class="bul">
+      <li>No fake accounts, bots or paid fake engagement. Platforms ban them, and in a campaign a scandal like that costs far more votes than it wins.</li>
+      <li>Keep data aggregated. Do not store personal information about individual voters (Ecuador's data protection law applies).</li>
+      <li>Only add people to WhatsApp or SMS lists with their consent.</li>
+      <li>Ask an Ecuadorian electoral lawyer about the CNE rules on campaign timing, advertising and spending before the official period.</li>
+      <li>Do not share unverified claims about opponents. Credibility is the campaign's most valuable asset.</li>
+    </ul>
+  </article>
+
+  <footer>Ecuador Opinion Intelligence</footer>
+</div>
+
+<script>
+const DATA_URL = "./sentiment.json";
+const PEOPLE = [
+  { name: "Daniel Noboa", keys: ["noboa"] },
+  { name: "Luisa González", keys: ["luisa gonzalez"] },
+  { name: "Leonidas Iza", keys: ["leonidas iza"] },
+  { name: "Jan Topic", keys: ["jan topic"] },
+  { name: "Luis Felipe Tillería", keys: ["tilleria"], me: true }
+];
+const QUESTIONS = [
+  ["inseguridad", "How will you make my street safer, and how will I know it worked?"],
+  ["energia", "How will you keep the lights on, and who pays for it?"],
+  ["corrupcion", "What will you do so public money is not stolen, and how can citizens check?"],
+  ["empleo", "Where will the new jobs come from, and when?"],
+  ["economia", "What happens to my prices, my wages and my business?"],
+  ["salud", "Will there be a doctor and medicine for my family when we need them?"],
+  ["educacion", "Will my children's school really get better, and how?"],
+  ["elecciones", "Why should I trust you, and what makes you different?"]
+];
+const STOP_LIST = "para como pero sobre entre desde hasta este esta estos estas tras ante segun porque cuando donde tambien hace hacia cada todo todos toda todas otro otra otros otras mas menos muy sin con por los las del una uno unos unas que quien cual son fue fueron sera seran ser estan esta han hay tiene tienen puede pueden nuevo nueva anos ano dice dijo dicen ecuador ecuatoriano ecuatorianos ecuatoriana pais tras sera esto eso ese esa unas ellos ellas sus nos les ya aun asi solo cuatro tres dos mil tras mientras durante ademas luego sido siendo tener hacer ahora hoy ayer manana segun contra bajo sino ni pese";
+let STOP = null;
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function short(name) { return name.replace(" Ecuador", ""); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function pad(n) { return String(n).padStart(2, "0"); }
+function questionFor(topic) {
+  const t = norm(topic);
+  const f = QUESTIONS.find(q => t.indexOf(q[0]) !== -1);
+  return f ? f[1] : "What exactly will you do about this, and by when?";
+}
+
+function renderWorries(topics) {
+  const box = document.getElementById("worries");
+  const eligible = topics.filter(t => t.total >= 30).sort((a, b) => a.avg_score - b.avg_score).slice(0, 3);
+  eligible.forEach((t, i) => {
+    const c = el("article", undefined, "card");
+    const head = el("div", undefined, "card-head");
+    head.appendChild(el("span", pad(i + 1) + " / " + pad(eligible.length), "idx"));
+    head.appendChild(el("span", "EC / Biggest worry", "tagr"));
+    c.appendChild(head);
+    c.appendChild(el("h2", cap(short(t.topic))));
+    c.appendChild(el("p", t.negative + " of " + t.total + " headlines are negative (" + Math.round(100 * t.negative / t.total) + "%). Average tone " + t.avg_score.toFixed(2) + ".", "desc"));
+    const ask = el("div", undefined, "ask");
+    ask.appendChild(el("b", "Question voters are asking"));
+    ask.appendChild(el("div", questionFor(t.topic)));
+    c.appendChild(ask);
+    box.appendChild(c);
+  });
+  const calm = topics.filter(t => t.total >= 30 && t.avg_score >= 0).sort((a, b) => b.avg_score - a.avg_score);
+  if (calm.length) {
+    const box2 = document.getElementById("calm");
+    box2.style.display = "block";
+    const head = el("div", undefined, "card-head");
+    head.appendChild(el("span", "Calmer topics", "idx"));
+    head.appendChild(el("span", "EC / Opportunity", "tagr"));
+    box2.appendChild(head);
+    box2.appendChild(el("h2", calm.map(t => cap(short(t.topic))).join(" and ")));
+    box2.appendChild(el("p", "Coverage here is less negative (" + calm.map(t => short(t.topic) + " " + (t.avg_score > 0 ? "+" : "") + t.avg_score.toFixed(2)).join(", ") + "). That makes them less urgent in the news, which is not the same as solved. Use them as supporting themes and avoid heavy attacks where the headlines are not negative.", "desc"));
+  }
+}
+
+function renderWords(data) {
+  const box = document.getElementById("words");
+  data.topics.slice().sort((a, b) => a.avg_score - b.avg_score).forEach(t => {
+    const own = new Set(norm(t.topic).split(/[^a-z]+/).filter(Boolean));
+    const counts = new Map();
+    data.items.filter(i => i.topic === t.topic).forEach(i => {
+      i.title.toLowerCase().split(/[^\p{L}]+/u).forEach(w => {
+        const n = norm(w);
+        if (w.length < 4 || STOP.has(n) || own.has(n)) return;
+        counts.set(w, (counts.get(w) || 0) + 1);
+      });
+    });
+    const top = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const c = el("article", undefined, "card");
+    const head = el("div", undefined, "card-head");
+    head.appendChild(el("span", t.total + " headlines", "idx"));
+    head.appendChild(el("span", "EC / Words", "tagr"));
+    c.appendChild(head);
+    c.appendChild(el("h2", cap(short(t.topic))));
+    const tags = el("div", undefined, "tags");
+    top.forEach(p => {
+      const tag = el("span", p[0], "tag");
+      tag.appendChild(el("i", String(p[1])));
+      tags.appendChild(tag);
+    });
+    c.appendChild(tags);
+    box.appendChild(c);
+  });
+}
+
+function renderPeople(data) {
+  const body = document.getElementById("people");
+  PEOPLE.forEach(p => {
+    const hits = data.items.filter(i => {
+      const t = norm(i.title);
+      return p.keys.some(k => t.indexOf(k) !== -1);
+    });
+    const avg = hits.length ? hits.reduce((s, i) => s + i.score, 0) / hits.length : null;
+    const tr = document.createElement("tr");
+    if (p.me) tr.className = "hl";
+    tr.appendChild(el("td", p.name));
+    tr.appendChild(el("td", String(hits.length), "num"));
+    tr.appendChild(el("td", (100 * hits.length / data.items.length).toFixed(1) + "%", "num"));
+    tr.appendChild(el("td", avg === null ? "-" : (avg > 0 ? "+" : "") + avg.toFixed(2), "num"));
+    body.appendChild(tr);
+  });
+}
+
+async function main() {
+  try {
+    STOP = new Set(STOP_LIST.split(" ").map(norm));
+    const res = await fetch(DATA_URL + "?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    document.getElementById("updated").textContent = "News data updated " + new Date(data.updated).toLocaleString() + " / " + data.items.length + " headlines";
+    renderWorries(data.topics);
+    renderWords(data);
+    renderPeople(data);
+  } catch (err) {
+    const p = document.getElementById("updated");
+    p.textContent = "Could not load data: " + err.message;
+    p.className = "updated err";
+  }
+}
+main();
+</script>
+</body>
+</html>
