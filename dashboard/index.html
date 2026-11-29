@@ -3,62 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ecuador Opinion Dashboard</title>
+<title>Ecuador Opinion Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
+  :root {
+    --bg: #0f1419;
+    --card: #141b22;
+    --border: #24473a;
+    --text: #e6e9ef;
+    --muted: #8a94a6;
+    --accent: #2e9e5b;
+    --neg: #d64545;
+    --neu: #6b7587;
+    --glow: rgba(46, 158, 91, 0.35);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f1419; color: #e6e9ef; }
-  header { padding: 24px 20px 8px; max-width: 1000px; margin: 0 auto; }
-  h1 { margin: 0 0 4px; font-size: 26px; }
-  h2 { margin: 0 0 6px; font-size: 18px; }
-  .sub { color: #8a94a6; font-size: 14px; margin: 0; }
-  main { max-width: 1000px; margin: 0 auto; padding: 12px 20px 40px; }
-  .card { background: #1a212b; border-radius: 12px; padding: 18px; margin-top: 16px; }
-  .hint { color: #8a94a6; font-size: 13px; margin: 0 0 12px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #2a3340; }
-  th { color: #8a94a6; font-weight: 600; }
-  .num { text-align: right; }
-  select { background: #0f1419; color: #e6e9ef; border: 1px solid #2a3340; border-radius: 8px; padding: 8px 10px; font-size: 14px; margin-bottom: 10px; max-width: 100%; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(46,158,91,0.12), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; padding: 26px 0 8px; gap: 16px; }
+  .logo { font-family: "Michroma", sans-serif; font-size: 34px; color: var(--accent); text-shadow: 0 0 18px var(--glow); letter-spacing: 0.02em; }
+  .vline { width: 1px; height: 38px; background: var(--border); }
+  .brand { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.7; }
+
+  /* Hero */
+  .badge {
+    display: inline-block; margin-top: 34px; padding: 14px 26px;
+    border: 1px solid var(--accent); color: var(--accent);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(46,158,91,0.12);
+  }
+  h1 {
+    margin: 30px 0 0; font-weight: 500; line-height: 1.02;
+    font-size: clamp(42px, 10vw, 76px); letter-spacing: -0.05em;
+  }
+  h1 .g { color: var(--accent); }
+  .lead { margin: 26px 0 0; max-width: 640px; color: var(--muted); font-size: 19px; line-height: 1.55; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .btn {
+    display: inline-block; padding: 18px 30px; border-radius: 14px; text-decoration: none;
+    font-size: 17px; font-weight: 500; border: 1px solid #4a5160; color: var(--text);
+  }
+  .btn.primary { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 22px var(--glow), inset 0 0 14px rgba(46,158,91,0.1); }
+  .btn:hover { filter: brightness(1.25); }
+
+  /* Stats row */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; }
+  .stat { padding: 6px 18px; border-left: 1px solid var(--border); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat .n { font-size: clamp(26px, 6vw, 40px); font-weight: 500; letter-spacing: -0.03em; color: var(--accent); }
+  .stat .l { margin-top: 6px; font-size: 15px; line-height: 1.35; }
+
+  /* Section divider */
+  .divider { display: flex; align-items: center; gap: 22px; margin: 70px 0 30px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .divider span { color: var(--accent); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; white-space: nowrap; }
+
+  /* Cards */
+  .card { position: relative; background: var(--card); border: 1px solid var(--border); padding: 26px; margin-bottom: 20px; }
+  .card-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 26px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .card-head .idx { color: var(--muted); }
+  .card-head .tagr { color: var(--accent); }
+  .card h2 { margin: 0 0 12px; font-weight: 500; font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; }
+  .card p.desc { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { border: 1px solid var(--border); padding: 10px 16px; font-size: 14px; color: #a9b4c7; }
+  .bar { display: flex; height: 6px; margin: 22px 0 0; background: #0b1015; }
+  .bar i { display: block; height: 100%; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
+  .status { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+  .score { border: 1px solid var(--border); min-width: 74px; text-align: center; padding: 13px 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 17px; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .grid .card { margin-bottom: 0; } }
+
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 18px; max-width: 620px; }
+
+  /* Headlines */
+  select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 0;
+    padding: 13px 16px; font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: 0.08em;
+    margin-bottom: 8px; max-width: 100%;
+  }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 10px 0; border-bottom: 1px solid #2a3340; font-size: 14px; line-height: 1.4; }
-  li a { color: #e6e9ef; text-decoration: none; }
+  li { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 16px; line-height: 1.45; }
+  li:last-child { border-bottom: 0; }
+  li a { color: var(--text); text-decoration: none; }
   li a:hover { text-decoration: underline; }
-  .meta { color: #8a94a6; font-size: 12px; margin-top: 2px; }
-  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 8px; color: #fff; }
-  .NEG { background: #d64545; } .NEU { background: #6b7587; } .POS { background: #2e9e5b; }
-  .wrap { overflow-x: auto; }
+  .meta { margin-top: 6px; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pill { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.15em;
+    padding: 4px 9px; margin-right: 10px; color: #fff; vertical-align: 2px; }
+  .NEG { background: var(--neg); } .NEU { background: var(--neu); } .POS { background: var(--accent); }
+
+  .updated { margin-top: 18px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
   .err { color: #ff8a8a; }
+  footer { margin: 60px 0 40px; text-align: center; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Ecuador Opinion Dashboard</h1>
-  <p class="sub" id="updated">Loading data...</p>
-</header>
-<main>
-  <section class="card">
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">EC</div>
+    <div class="vline"></div>
+    <div class="brand">Opinion<br>Intelligence</div>
+  </div>
+
+  <span class="badge">Data science project</span>
+  <h1>Understanding what <span class="g">Ecuador thinks</span></h1>
+  <p class="lead">An independent analysis of the news and public conversation in Ecuador. It measures which topics worry people, so campaign messages can answer what voters actually care about.</p>
+  <div class="btns">
+    <a class="btn primary" href="#topics">Explore the topics &rarr;</a>
+    <a class="btn" href="#headlines">Latest headlines</a>
+  </div>
+  <div class="updated" id="updated">Loading data...</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="s1">-</div><div class="l">Headlines analysed</div></div>
+    <div class="stat"><div class="n" id="s2">-</div><div class="l">Topics tracked</div></div>
+    <div class="stat"><div class="n" id="s3">-</div><div class="l" id="s3l">Most negative topic</div></div>
+  </div>
+
+  <div class="divider"><span>Ecuador Opinion Intelligence</span></div>
+
+  <section class="card" id="chartcard">
+    <div class="card-head"><span class="idx">01 / Overview</span><span class="tagr">EC / Sentiment</span></div>
     <h2>Average sentiment by topic</h2>
-    <p class="hint">From -1 (very negative) to +1 (very positive). Based on news headlines, so it shows how the media talks about each topic.</p>
-    <canvas id="chart" height="220"></canvas>
+    <p class="hint">Scores run from -1 (very negative) to +1 (very positive). They come from news headlines, so they show how the media talks about each topic, not yet what voters feel.</p>
+    <canvas id="chart" height="240"></canvas>
   </section>
 
-  <section class="card">
-    <h2>Breakdown</h2>
-    <div class="wrap">
-      <table id="tbl">
-        <thead><tr><th>Topic</th><th class="num">Total</th><th class="num">Negative</th><th class="num">Neutral</th><th class="num">Positive</th><th class="num">Score</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
+  <div class="divider" id="topics"><span>Topics</span></div>
+  <div class="grid" id="topicgrid"></div>
 
+  <div class="divider" id="headlines"><span>Latest headlines</span></div>
   <section class="card">
-    <h2>Latest headlines</h2>
+    <div class="card-head"><span class="idx">News feed</span><span class="tagr">EC / News</span></div>
     <select id="filter"></select>
     <ul id="list"></ul>
   </section>
-</main>
+
+  <footer>Ecuador Opinion Intelligence</footer>
+</div>
 
 <script>
 const DATA_URL = "./sentiment.json";
@@ -69,86 +170,113 @@ function el(tag, text, cls) {
   if (cls) e.className = cls;
   return e;
 }
-
-function barColor(s) {
-  if (s < -0.15) return "#d64545";
-  if (s > 0.15) return "#2e9e5b";
-  return "#8a94a6";
+function pad(n) { return String(n).padStart(2, "0"); }
+function short(name) { return name.replace(" Ecuador", ""); }
+function scoreColor(s) {
+  if (s < -0.15) return getComputedStyle(document.documentElement).getPropertyValue("--neg").trim();
+  if (s > 0.15) return getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  return getComputedStyle(document.documentElement).getPropertyValue("--neu").trim();
+}
+function statusText(s) {
+  if (s < -0.15) return "Negative tone";
+  if (s > 0.15) return "Positive tone";
+  return "Neutral / mixed";
 }
 
 function drawChart(topics) {
+  Chart.defaults.font.family = '"JetBrains Mono", monospace';
+  Chart.defaults.color = "#8a94a6";
   const sorted = topics.slice().sort((a, b) => a.avg_score - b.avg_score);
   new Chart(document.getElementById("chart"), {
     type: "bar",
     data: {
-      labels: sorted.map(t => t.topic.replace(" Ecuador", "")),
-      datasets: [{
-        data: sorted.map(t => t.avg_score),
-        backgroundColor: sorted.map(t => barColor(t.avg_score))
-      }]
+      labels: sorted.map(t => short(t.topic)),
+      datasets: [{ data: sorted.map(t => t.avg_score), backgroundColor: sorted.map(t => scoreColor(t.avg_score)), borderRadius: 0 }]
     },
     options: {
       indexAxis: "y",
       plugins: { legend: { display: false } },
       scales: {
-        x: { min: -1, max: 1, grid: { color: "#2a3340" }, ticks: { color: "#8a94a6" } },
+        x: { min: -1, max: 1, grid: { color: "#24473a" }, ticks: { color: "#8a94a6" } },
         y: { grid: { display: false }, ticks: { color: "#e6e9ef" } }
       }
     }
   });
 }
 
-function drawTable(topics) {
-  const body = document.querySelector("#tbl tbody");
-  topics.forEach(t => {
-    const tr = document.createElement("tr");
-    tr.appendChild(el("td", t.topic.replace(" Ecuador", "")));
-    tr.appendChild(el("td", t.total, "num"));
-    tr.appendChild(el("td", t.negative, "num"));
-    tr.appendChild(el("td", t.neutral, "num"));
-    tr.appendChild(el("td", t.positive, "num"));
-    tr.appendChild(el("td", t.avg_score.toFixed(2), "num"));
-    body.appendChild(tr);
+function drawTopics(topics) {
+  const grid = document.getElementById("topicgrid");
+  const sorted = topics.slice().sort((a, b) => a.avg_score - b.avg_score);
+  sorted.forEach((t, i) => {
+    const c = el("article", undefined, "card");
+
+    const head = el("div", undefined, "card-head");
+    head.appendChild(el("span", pad(i + 1) + " / " + pad(sorted.length), "idx"));
+    head.appendChild(el("span", "EC / Topic", "tagr"));
+    c.appendChild(head);
+
+    c.appendChild(el("h2", short(t.topic).charAt(0).toUpperCase() + short(t.topic).slice(1)));
+    c.appendChild(el("p", t.total + " headlines analysed in this topic.", "desc"));
+
+    const tags = el("div", undefined, "tags");
+    tags.appendChild(el("span", "Negative " + t.negative, "tag"));
+    tags.appendChild(el("span", "Neutral " + t.neutral, "tag"));
+    tags.appendChild(el("span", "Positive " + t.positive, "tag"));
+    c.appendChild(tags);
+
+    const bar = el("div", undefined, "bar");
+    const parts = [[t.negative, "var(--neg)"], [t.neutral, "var(--neu)"], [t.positive, "var(--accent)"]];
+    parts.forEach(p => {
+      const seg = document.createElement("i");
+      seg.style.width = (t.total ? (p[0] / t.total) * 100 : 0) + "%";
+      seg.style.background = p[1];
+      bar.appendChild(seg);
+    });
+    c.appendChild(bar);
+
+    const foot = el("div", undefined, "card-foot");
+    const st = el("div", undefined, "status");
+    const dot = el("span", undefined, "dot");
+    dot.style.color = scoreColor(t.avg_score);
+    dot.style.background = scoreColor(t.avg_score);
+    st.appendChild(dot);
+    st.appendChild(el("span", statusText(t.avg_score)));
+    foot.appendChild(st);
+    foot.appendChild(el("div", (t.avg_score > 0 ? "+" : "") + t.avg_score.toFixed(2), "score"));
+    c.appendChild(foot);
+
+    grid.appendChild(c);
   });
 }
 
 function drawList(items, topic) {
   const list = document.getElementById("list");
   list.textContent = "";
-  const filtered = items
+  items
     .filter(i => topic === "all" || i.topic === topic)
     .sort((a, b) => new Date(b.published) - new Date(a.published))
-    .slice(0, 30);
-  filtered.forEach(i => {
-    const li = document.createElement("li");
-    const tag = el("span", i.label, "tag " + i.label);
-    li.appendChild(tag);
-    if (typeof i.link === "string" && i.link.startsWith("https://")) {
-      const a = el("a", i.title);
-      a.href = i.link;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      li.appendChild(a);
-    } else {
-      li.appendChild(el("span", i.title));
-    }
-    const d = new Date(i.published);
-    const when = isNaN(d) ? "" : d.toLocaleDateString();
-    li.appendChild(el("div", (i.source || "") + (when ? " - " + when : ""), "meta"));
-    list.appendChild(li);
-  });
+    .slice(0, 30)
+    .forEach(i => {
+      const li = document.createElement("li");
+      li.appendChild(el("span", i.label, "pill " + i.label));
+      if (typeof i.link === "string" && i.link.startsWith("https://")) {
+        const a = el("a", i.title);
+        a.href = i.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.appendChild(a);
+      } else {
+        li.appendChild(el("span", i.title));
+      }
+      const d = new Date(i.published);
+      const when = isNaN(d) ? "" : d.toLocaleDateString();
+      li.appendChild(el("div", (i.source || "") + (when ? " / " + when : ""), "meta"));
+      list.appendChild(li);
+    });
 }
 
 function setupFilter(topics, items) {
   const sel = document.getElementById("filter");
-  const all = el("option", "All topics");
-  all.value = "all";
-  sel.appendChild(all);
-  topics.forEach(t => {
-    const o = el("option", t.topic.replace(" Ecuador", ""));
-    o.value = t.topic;
-    sel.appendChild(o);
-  });
+  const all = el("option", "ALL TOPICS"); all.value = "all"; sel.appendChild(all);
+  topics.forEach(t => { const o = el("option", short(t.topic).toUpperCase()); o.value = t.topic; sel.appendChild(o); });
   sel.addEventListener("change", () => drawList(items, sel.value));
   drawList(items, "all");
 }
@@ -158,15 +286,19 @@ async function main() {
     const res = await fetch(DATA_URL + "?t=" + Date.now());
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
-    document.getElementById("updated").textContent =
-      "Last updated: " + new Date(data.updated).toLocaleString() + " - " + data.items.length + " headlines analysed";
+    const sorted = data.topics.slice().sort((a, b) => a.avg_score - b.avg_score);
+    document.getElementById("updated").textContent = "Last updated " + new Date(data.updated).toLocaleString();
+    document.getElementById("s1").textContent = data.items.length;
+    document.getElementById("s2").textContent = data.topics.length;
+    document.getElementById("s3").textContent = sorted[0].avg_score.toFixed(2);
+    document.getElementById("s3l").textContent = "Most negative: " + short(sorted[0].topic);
     drawChart(data.topics);
-    drawTable(data.topics);
+    drawTopics(data.topics);
     setupFilter(data.topics, data.items);
   } catch (err) {
     const p = document.getElementById("updated");
     p.textContent = "Could not load data: " + err.message;
-    p.className = "sub err";
+    p.className = "updated err";
   }
 }
 main();
