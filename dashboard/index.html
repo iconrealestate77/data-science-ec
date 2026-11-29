@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecuador Opinion Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f1419; color: #e6e9ef; }
+  header { padding: 24px 20px 8px; max-width: 1000px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { margin: 0 0 6px; font-size: 18px; }
+  .sub { color: #8a94a6; font-size: 14px; margin: 0; }
+  main { max-width: 1000px; margin: 0 auto; padding: 12px 20px 40px; }
+  .card { background: #1a212b; border-radius: 12px; padding: 18px; margin-top: 16px; }
+  .hint { color: #8a94a6; font-size: 13px; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #2a3340; }
+  th { color: #8a94a6; font-weight: 600; }
+  .num { text-align: right; }
+  select { background: #0f1419; color: #e6e9ef; border: 1px solid #2a3340; border-radius: 8px; padding: 8px 10px; font-size: 14px; margin-bottom: 10px; max-width: 100%; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 10px 0; border-bottom: 1px solid #2a3340; font-size: 14px; line-height: 1.4; }
+  li a { color: #e6e9ef; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .meta { color: #8a94a6; font-size: 12px; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-right: 8px; color: #fff; }
+  .NEG { background: #d64545; } .NEU { background: #6b7587; } .POS { background: #2e9e5b; }
+  .wrap { overflow-x: auto; }
+  .err { color: #ff8a8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ecuador Opinion Dashboard</h1>
+  <p class="sub" id="updated">Loading data...</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Average sentiment by topic</h2>
+    <p class="hint">From -1 (very negative) to +1 (very positive). Based on news headlines, so it shows how the media talks about each topic.</p>
+    <canvas id="chart" height="220"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>Breakdown</h2>
+    <div class="wrap">
+      <table id="tbl">
+        <thead><tr><th>Topic</th><th class="num">Total</th><th class="num">Negative</th><th class="num">Neutral</th><th class="num">Positive</th><th class="num">Score</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Latest headlines</h2>
+    <select id="filter"></select>
+    <ul id="list"></ul>
+  </section>
+</main>
+
+<script>
+const DATA_URL = "https://raw.githubusercontent.com/iconrealestate77/data-science-ec/main/data/sentiment.json";
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function barColor(s) {
+  if (s < -0.15) return "#d64545";
+  if (s > 0.15) return "#2e9e5b";
+  return "#8a94a6";
+}
+
+function drawChart(topics) {
+  const sorted = topics.slice().sort((a, b) => a.avg_score - b.avg_score);
+  new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+      labels: sorted.map(t => t.topic.replace(" Ecuador", "")),
+      datasets: [{
+        data: sorted.map(t => t.avg_score),
+        backgroundColor: sorted.map(t => barColor(t.avg_score))
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { min: -1, max: 1, grid: { color: "#2a3340" }, ticks: { color: "#8a94a6" } },
+        y: { grid: { display: false }, ticks: { color: "#e6e9ef" } }
+      }
+    }
+  });
+}
+
+function drawTable(topics) {
+  const body = document.querySelector("#tbl tbody");
+  topics.forEach(t => {
+    const tr = document.createElement("tr");
+    tr.appendChild(el("td", t.topic.replace(" Ecuador", "")));
+    tr.appendChild(el("td", t.total, "num"));
+    tr.appendChild(el("td", t.negative, "num"));
+    tr.appendChild(el("td", t.neutral, "num"));
+    tr.appendChild(el("td", t.positive, "num"));
+    tr.appendChild(el("td", t.avg_score.toFixed(2), "num"));
+    body.appendChild(tr);
+  });
+}
+
+function drawList(items, topic) {
+  const list = document.getElementById("list");
+  list.textContent = "";
+  const filtered = items
+    .filter(i => topic === "all" || i.topic === topic)
+    .sort((a, b) => new Date(b.published) - new Date(a.published))
+    .slice(0, 30);
+  filtered.forEach(i => {
+    const li = document.createElement("li");
+    const tag = el("span", i.label, "tag " + i.label);
+    li.appendChild(tag);
+    if (typeof i.link === "string" && i.link.startsWith("https://")) {
+      const a = el("a", i.title);
+      a.href = i.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      li.appendChild(a);
+    } else {
+      li.appendChild(el("span", i.title));
+    }
+    const d = new Date(i.published);
+    const when = isNaN(d) ? "" : d.toLocaleDateString();
+    li.appendChild(el("div", (i.source || "") + (when ? " - " + when : ""), "meta"));
+    list.appendChild(li);
+  });
+}
+
+function setupFilter(topics, items) {
+  const sel = document.getElementById("filter");
+  const all = el("option", "All topics");
+  all.value = "all";
+  sel.appendChild(all);
+  topics.forEach(t => {
+    const o = el("option", t.topic.replace(" Ecuador", ""));
+    o.value = t.topic;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change", () => drawList(items, sel.value));
+  drawList(items, "all");
+}
+
+async function main() {
+  try {
+    const res = await fetch(DATA_URL + "?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    document.getElementById("updated").textContent =
+      "Last updated: " + new Date(data.updated).toLocaleString() + " - " + data.items.length + " headlines analysed";
+    drawChart(data.topics);
+    drawTable(data.topics);
+    setupFilter(data.topics, data.items);
+  } catch (err) {
+    const p = document.getElementById("updated");
+    p.textContent = "Could not load data: " + err.message;
+    p.className = "sub err";
+  }
+}
+main();
+</script>
+</body>
+</html>
