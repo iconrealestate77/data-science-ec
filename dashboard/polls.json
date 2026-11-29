@@ -1,0 +1,170 @@
+{
+  "updated": "2026-11-29T10:04:37.012435+00:00",
+  "polls": [
+    {
+      "kind": "poll",
+      "election": "2025",
+      "date": "2024-09-01",
+      "pollster": "Maluk Research",
+      "sample": "",
+      "basis": "valid votes",
+      "note": "Date approximate - article published around Sep 2024",
+      "results": [
+        {
+          "candidate": "Luisa González",
+          "percent": 39.8,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        },
+        {
+          "candidate": "Daniel Noboa",
+          "percent": 31.3,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        },
+        {
+          "candidate": "Jan Topic",
+          "percent": 6.5,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        },
+        {
+          "candidate": "Luis Felipe Tillería",
+          "percent": 3.4,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        },
+        {
+          "candidate": "Leonidas Iza",
+          "percent": 3.2,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        },
+        {
+          "candidate": "José Serrano",
+          "percent": 3.2,
+          "source": "https://informacionecuador.com/encuesta-elecciones-presidenciales-2025-en-ecuador/"
+        }
+      ]
+    },
+    {
+      "kind": "poll",
+      "election": "2025",
+      "date": "2025-01-22",
+      "pollster": "Comunicaliza",
+      "sample": "2782",
+      "basis": "all respondents",
+      "note": "Fieldwork 20-22 Jan 2025",
+      "results": [
+        {
+          "candidate": "Daniel Noboa",
+          "percent": 36.0,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/asi-va-la-carrera-presidencial-en-ecuador-a-falta-de-16-dias-para-las-elecciones-segun-encuesta/"
+        },
+        {
+          "candidate": "Luisa González",
+          "percent": 32.4,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/asi-va-la-carrera-presidencial-en-ecuador-a-falta-de-16-dias-para-las-elecciones-segun-encuesta/"
+        },
+        {
+          "candidate": "Andrea González",
+          "percent": 4.1,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/asi-va-la-carrera-presidencial-en-ecuador-a-falta-de-16-dias-para-las-elecciones-segun-encuesta/"
+        },
+        {
+          "candidate": "Leonidas Iza",
+          "percent": 1.8,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/asi-va-la-carrera-presidencial-en-ecuador-a-falta-de-16-dias-para-las-elecciones-segun-encuesta/"
+        },
+        {
+          "candidate": "Luis Felipe Tillería",
+          "percent": 1.2,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/asi-va-la-carrera-presidencial-en-ecuador-a-falta-de-16-dias-para-las-elecciones-segun-encuesta/"
+        }
+      ]
+    },
+    {
+      "kind": "poll",
+      "election": "2025",
+      "date": "2025-01-24",
+      "pollster": "Ipsos",
+      "sample": "2000",
+      "basis": "valid votes (as reported)",
+      "note": "Fieldwork 20-24 Jan 2025; Tillería grouped under Others",
+      "results": [
+        {
+          "candidate": "Daniel Noboa",
+          "percent": 45.3,
+          "source": "https://www.eloriente.com/articulo/encuesta-de-ipsos-abre-la-puerta-a-que-noboa-gane-en-primera-vuelta/48935"
+        },
+        {
+          "candidate": "Luisa González",
+          "percent": 31.3,
+          "source": "https://www.eloriente.com/articulo/encuesta-de-ipsos-abre-la-puerta-a-que-noboa-gane-en-primera-vuelta/48935"
+        },
+        {
+          "candidate": "Andrea González",
+          "percent": 5.1,
+          "source": "https://www.eloriente.com/articulo/encuesta-de-ipsos-abre-la-puerta-a-que-noboa-gane-en-primera-vuelta/48935"
+        },
+        {
+          "candidate": "Leonidas Iza",
+          "percent": 2.4,
+          "source": "https://www.eloriente.com/articulo/encuesta-de-ipsos-abre-la-puerta-a-que-noboa-gane-en-primera-vuelta/48935"
+        },
+        {
+          "candidate": "Jimmy Jairala",
+          "percent": 1.9,
+          "source": "https://www.eloriente.com/articulo/encuesta-de-ipsos-abre-la-puerta-a-que-noboa-gane-en-primera-vuelta/48935"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "election": "2025",
+      "date": "2025-02-09",
+      "pollster": "CNE official result",
+      "sample": "",
+      "basis": "valid votes",
+      "note": "First round",
+      "results": [
+        {
+          "candidate": "Daniel Noboa",
+          "percent": 44.17,
+          "source": "https://www.teleamazonas.com/resultados-oficiales-elecciones-presidenciales-febrero-ecuador/"
+        },
+        {
+          "candidate": "Luisa González",
+          "percent": 44.0,
+          "source": "https://www.teleamazonas.com/resultados-oficiales-elecciones-presidenciales-febrero-ecuador/"
+        },
+        {
+          "candidate": "Leonidas Iza",
+          "percent": 5.26,
+          "source": "https://www.bloomberglinea.com/latinoamerica/ecuador/en-vivo-elecciones-en-ecuador-2025-abren-las-urnas-y-asi-inician-la-votaciones/"
+        },
+        {
+          "candidate": "Luis Felipe Tillería",
+          "percent": 0.32,
+          "source": "https://en.wikipedia.org/wiki/Elections_in_Ecuador"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "election": "2025 runoff",
+      "date": "2025-04-13",
+      "pollster": "CNE official result",
+      "sample": "",
+      "basis": "valid votes",
+      "note": "Runoff",
+      "results": [
+        {
+          "candidate": "Daniel Noboa",
+          "percent": 55.63,
+          "source": "https://iepri.unal.edu.co/fileadmin/user_upload/iepri_content/Boletines_de_prensa/2025/0010_BOLETIN_Elecciones_ecuador.pdf"
+        },
+        {
+          "candidate": "Luisa González",
+          "percent": 44.37,
+          "source": "https://iepri.unal.edu.co/fileadmin/user_upload/iepri_content/Boletines_de_prensa/2025/0010_BOLETIN_Elecciones_ecuador.pdf"
+        }
+      ]
+    }
+  ]
+}

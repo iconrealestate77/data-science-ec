@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poll Tracker - Ecuador Opinion Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #050816; --card: #0a1226; --border: #17325a; --text: #cfe6ff; --muted: #7f9cc4;
+    --accent: #4da3ff; --gold: #ffd166; --glow: rgba(77, 163, 255, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(77,163,255,0.12), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px 40px; }
+  .top { display: flex; align-items: center; padding: 26px 0 8px; gap: 16px; }
+  .logo { font-family: "Michroma", sans-serif; font-size: 34px; color: var(--accent); text-shadow: 0 0 18px var(--glow); }
+  .vline { width: 1px; height: 38px; background: var(--border); }
+  .brand { font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.7; }
+  .back { margin-left: auto; color: var(--accent); text-decoration: none; border: 1px solid var(--border); padding: 10px 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .badge {
+    display: inline-block; margin-top: 34px; padding: 14px 26px; border: 1px solid var(--accent); color: var(--accent);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(77,163,255,0.12);
+  }
+  h1 { margin: 30px 0 0; font-weight: 500; line-height: 1.02; font-size: clamp(38px, 9vw, 66px); letter-spacing: -0.05em; }
+  h1 .g { color: var(--accent); }
+  .lead { margin: 24px 0 0; max-width: 660px; color: var(--muted); font-size: 18px; line-height: 1.55; }
+  .picker { margin-top: 30px; }
+  select {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 0; padding: 14px 18px;
+    font-family: "JetBrains Mono", monospace; font-size: 14px; letter-spacing: 0.08em; max-width: 100%;
+  }
+  .updated { margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .err { color: #ff8a8a; }
+  .divider { display: flex; align-items: center; gap: 22px; margin: 56px 0 24px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .divider span { color: var(--accent); font-size: 13px; letter-spacing: 0.34em; text-transform: uppercase; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 24px; }
+  .card h2 { margin: 0 0 12px; font-weight: 500; font-size: 26px; letter-spacing: -0.03em; }
+  .hint { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stat { border: 1px solid var(--border); background: var(--card); padding: 18px; }
+  .stat .l { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .stat .n { margin: 10px 0 8px; font-size: clamp(26px, 6vw, 40px); font-weight: 500; letter-spacing: -0.03em; color: var(--gold); }
+  .stat .s { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 420px; }
+  th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 500; }
+  .num { text-align: right; white-space: nowrap; }
+  .sub { margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--muted); font-weight: 400; }
+  th.res, td.res { background: rgba(77, 163, 255, 0.09); }
+  tr.hl td { background: rgba(255, 209, 102, 0.08); }
+  tr.hl td:first-child { border-left: 3px solid var(--gold); }
+  .me { display: inline-block; margin-left: 10px; padding: 2px 6px; border: 1px solid var(--gold); color: var(--gold);
+    font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.5; }
+  li:last-child { border-bottom: 0; }
+  li a { color: var(--accent); word-break: break-all; font-size: 13px; }
+  .strong { font-weight: 500; }
+  .meta { color: var(--muted); font-size: 13px; margin: 2px 0 4px; }
+  pre { background: #030610; border: 1px solid var(--border); padding: 16px; overflow-x: auto; margin: 0 0 14px;
+    font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.6; color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">EC</div>
+    <div class="vline"></div>
+    <div class="brand">Opinion<br>Intelligence</div>
+    <a class="back" href="./">&larr; Dashboard</a>
+  </div>
+
+  <span class="badge">Poll tracker</span>
+  <h1>Who is leading, <span class="g">and by how much</span></h1>
+  <p class="lead">Every number shows the pollster, the date and a source link. Pollsters use different methods (some include undecided voters), so compare numbers inside the same poll and watch the trend across polls.</p>
+  <div class="picker"><select id="election"></select></div>
+  <div class="updated" id="updated">Loading data...</div>
+
+  <div id="empty" class="card" style="display:none; margin-top:40px;">
+    <h2>No polls for this election yet</h2>
+    <p class="hint">When the first polls are published, add them with the command at the bottom of this page and they will appear here with a table, a trend chart and sources.</p>
+  </div>
+
+  <div id="body">
+    <div class="divider"><span>Our candidate</span></div>
+    <div class="stats3" id="stats"></div>
+
+    <div class="divider"><span>All polls and results</span></div>
+    <div class="card">
+      <p class="hint">Shaded columns are official results. The gold row is Luis Felipe Tillería.</p>
+      <div class="tw"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+
+    <div class="divider"><span>Trend</span></div>
+    <div class="card"><canvas id="chart" height="260"></canvas></div>
+
+    <div class="divider"><span>Sources</span></div>
+    <div class="card"><ul id="sources"></ul></div>
+  </div>
+
+  <div class="divider"><span>Add a poll</span></div>
+  <div class="card">
+    <p class="hint">Run this in Termius. It asks for the pollster, date, source link and each candidate's percentage, then rebuilds the data.</p>
+    <pre>cd ~/data-science-ec
+source venv/bin/activate
+python collectors/polls.py add
+git add data/polls.csv dashboard/polls.json
+git commit -m "Add poll"
+git push</pre>
+  </div>
+
+</div>
+
+<script>
+const HIGHLIGHT = "Luis Felipe Tillería";
+const COLORS = ["#4da3ff", "#7fd0ff", "#b58cff", "#ff8fa3", "#5eead4", "#ffb454"];
+const GOLD = "#ffd166";
+let DATA = null;
+let chart = null;
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+function isHL(name) { return norm(name) === norm(HIGHLIGHT); }
+function fmt(v) {
+  if (v === null || v === undefined) return "-";
+  return v.toFixed(2).replace(/\.?0+$/, "") + "%";
+}
+function valueOf(g, name) {
+  const r = g.results.find(x => norm(x.candidate) === norm(name));
+  return r ? r.percent : null;
+}
+function who(g) { return g.kind === "result" ? "Official result" : g.pollster; }
+function electionLabel(e) { return e === "2029" ? "2029 (next election)" : e; }
+
+function addStat(box, label, value, sub) {
+  const s = el("div", undefined, "stat");
+  s.appendChild(el("div", label, "l"));
+  s.appendChild(el("div", value, "n"));
+  s.appendChild(el("div", sub, "s"));
+  box.appendChild(s);
+}
+
+function renderStats(groups) {
+  const box = document.getElementById("stats");
+  box.textContent = "";
+  const polls = groups.filter(g => g.kind === "poll");
+  const results = groups.filter(g => g.kind === "result");
+  let latest = null, best = null;
+  polls.forEach(g => {
+    const v = valueOf(g, HIGHLIGHT);
+    if (v === null) return;
+    latest = { v: v, g: g };
+    if (!best || v > best.v) best = { v: v, g: g };
+  });
+  let official = null;
+  if (results.length) {
+    const g = results[results.length - 1];
+    official = { v: valueOf(g, HIGHLIGHT), g: g };
+  }
+  addStat(box, "Latest poll", latest ? fmt(latest.v) : "-", latest ? latest.g.pollster + " / " + latest.g.date : "Not in any poll yet");
+  addStat(box, "Highest poll", best ? fmt(best.v) : "-", best ? best.g.pollster + " / " + best.g.date : "-");
+  addStat(box, "Official result", official && official.v !== null ? fmt(official.v) : "-",
+    official ? (official.v !== null ? "CNE / " + official.g.date : "Not on the ballot") : "No result yet");
+}
+
+function renderTable(groups, cands) {
+  const head = document.getElementById("thead");
+  const body = document.getElementById("tbody");
+  head.textContent = "";
+  body.textContent = "";
+  const hr = document.createElement("tr");
+  hr.appendChild(el("th", "Candidate"));
+  groups.forEach(g => {
+    const th = document.createElement("th");
+    th.className = "num" + (g.kind === "result" ? " res" : "");
+    th.appendChild(el("div", who(g)));
+    th.appendChild(el("div", g.date + (g.sample ? " / n=" + g.sample : ""), "sub"));
+    if (g.basis) th.appendChild(el("div", g.basis, "sub"));
+    hr.appendChild(th);
+  });
+  head.appendChild(hr);
+  cands.forEach(c => {
+    const tr = document.createElement("tr");
+    if (isHL(c.name)) tr.className = "hl";
+    const first = el("td", c.name);
+    if (isHL(c.name)) first.appendChild(el("span", "Our candidate", "me"));
+    tr.appendChild(first);
+    groups.forEach(g => tr.appendChild(el("td", fmt(valueOf(g, c.name)), "num" + (g.kind === "result" ? " res" : ""))));
+    body.appendChild(tr);
+  });
+}
+
+function renderChart(groups, cands) {
+  const top = cands.slice(0, 5);
+  const hl = cands.find(c => isHL(c.name));
+  if (hl && top.indexOf(hl) === -1) top.push(hl);
+  const labels = groups.map(g => (g.kind === "result" ? "Result" : g.pollster) + " " + g.date.slice(0, 7));
+  const datasets = top.map((c, i) => {
+    const color = isHL(c.name) ? GOLD : COLORS[i % COLORS.length];
+    return {
+      label: c.name,
+      data: groups.map(g => valueOf(g, c.name)),
+      borderColor: color, backgroundColor: color,
+      borderWidth: isHL(c.name) ? 4 : 2, pointRadius: 4, spanGaps: true, tension: 0.2
+    };
+  });
+  Chart.defaults.font.family = '"JetBrains Mono", monospace';
+  Chart.defaults.color = "#7f9cc4";
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: { labels: labels, datasets: datasets },
+    options: {
+      plugins: {
+        legend: { labels: { color: "#cfe6ff" } },
+        tooltip: { callbacks: { label: ctx => ctx.dataset.label + ": " + ctx.parsed.y + "%" } }
+      },
+      scales: {
+        x: { grid: { color: "#17325a" }, ticks: { color: "#7f9cc4" } },
+        y: { min: 0, grid: { color: "#17325a" }, ticks: { color: "#7f9cc4", callback: v => v + "%" } }
+      }
+    }
+  });
+}
+
+function renderSources(groups) {
+  const list = document.getElementById("sources");
+  list.textContent = "";
+  groups.forEach(g => {
+    const li = document.createElement("li");
+    li.appendChild(el("div", who(g) + " / " + g.date, "strong"));
+    if (g.note) li.appendChild(el("div", g.note, "meta"));
+    const seen = new Set();
+    g.results.forEach(r => {
+      if (r.source && r.source.startsWith("https://") && !seen.has(r.source)) {
+        seen.add(r.source);
+        const a = el("a", r.source);
+        a.href = r.source; a.target = "_blank"; a.rel = "noopener noreferrer";
+        const d = document.createElement("div");
+        d.appendChild(a);
+        li.appendChild(d);
+      }
+    });
+    list.appendChild(li);
+  });
+}
+
+function render(election) {
+  const groups = DATA.polls.filter(p => p.election === election).sort((a, b) => a.date.localeCompare(b.date));
+  const empty = document.getElementById("empty");
+  const body = document.getElementById("body");
+  if (!groups.length) {
+    empty.style.display = "block";
+    body.style.display = "none";
+    return;
+  }
+  empty.style.display = "none";
+  body.style.display = "block";
+  const names = new Map();
+  groups.forEach(g => g.results.forEach(r => {
+    const k = norm(r.candidate);
+    const cur = names.get(k) || { name: r.candidate, max: 0 };
+    cur.max = Math.max(cur.max, r.percent);
+    names.set(k, cur);
+  }));
+  const cands = Array.from(names.values()).sort((a, b) => b.max - a.max);
+  renderStats(groups);
+  renderTable(groups, cands);
+  renderChart(groups, cands);
+  renderSources(groups);
+}
+
+function setupElections() {
+  const sel = document.getElementById("election");
+  const set = new Set(DATA.polls.map(p => p.election));
+  set.add("2029");
+  const list = Array.from(set).sort().reverse();
+  list.forEach(e => {
+    const o = el("option", electionLabel(e));
+    o.value = e;
+    sel.appendChild(o);
+  });
+  const withData = list.filter(e => e.indexOf("runoff") === -1 && DATA.polls.some(p => p.election === e));
+  sel.value = withData[0] || list[0];
+  sel.addEventListener("change", () => render(sel.value));
+  render(sel.value);
+}
+
+async function main() {
+  try {
+    const res = await fetch("./polls.json?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+    document.getElementById("updated").textContent = "Data built " + new Date(DATA.updated).toLocaleString();
+    setupElections();
+  } catch (err) {
+    const p = document.getElementById("updated");
+    p.textContent = "Could not load data: " + err.message;
+    p.className = "updated err";
+  }
+}
+main();
+</script>
+</body>
+</html>
