@@ -10,15 +10,15 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #0f1419;
-    --card: #141b22;
-    --border: #24473a;
-    --text: #e6e9ef;
-    --muted: #8a94a6;
-    --accent: #2e9e5b;
+    --bg: #050816;
+    --card: #0a1226;
+    --border: #17325a;
+    --text: #cfe6ff;
+    --muted: #7f9cc4;
+    --accent: #4da3ff;
     --neg: #d64545;
-    --neu: #6b7587;
-    --glow: rgba(46, 158, 91, 0.35);
+    --neu: #5b6b84;
+    --glow: rgba(77, 163, 255, 0.35);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -27,7 +27,7 @@
     font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    background-image: radial-gradient(ellipse at 50% 0%, rgba(46,158,91,0.12), transparent 60%);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(77, 163, 255,0.12), transparent 60%);
     background-repeat: no-repeat;
   }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
@@ -43,7 +43,7 @@
     display: inline-block; margin-top: 34px; padding: 14px 26px;
     border: 1px solid var(--accent); color: var(--accent);
     font-size: 13px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
-    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(46,158,91,0.12);
+    box-shadow: 0 0 18px var(--glow), inset 0 0 12px rgba(77, 163, 255,0.12);
   }
   h1 {
     margin: 30px 0 0; font-weight: 500; line-height: 1.02;
@@ -54,9 +54,9 @@
   .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
   .btn {
     display: inline-block; padding: 18px 30px; border-radius: 14px; text-decoration: none;
-    font-size: 17px; font-weight: 500; border: 1px solid #4a5160; color: var(--text);
+    font-size: 17px; font-weight: 500; border: 1px solid #2f4f80; color: var(--text);
   }
-  .btn.primary { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 22px var(--glow), inset 0 0 14px rgba(46,158,91,0.1); }
+  .btn.primary { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 22px var(--glow), inset 0 0 14px rgba(77, 163, 255,0.1); }
   .btn:hover { filter: brightness(1.25); }
 
   /* Stats row */
@@ -80,8 +80,8 @@
   .card h2 { margin: 0 0 12px; font-weight: 500; font-size: 30px; letter-spacing: -0.03em; line-height: 1.1; }
   .card p.desc { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.6; }
   .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tag { border: 1px solid var(--border); padding: 10px 16px; font-size: 14px; color: #a9b4c7; }
-  .bar { display: flex; height: 6px; margin: 22px 0 0; background: #0b1015; }
+  .tag { border: 1px solid var(--border); padding: 10px 16px; font-size: 14px; color: #9dbbe3; }
+  .bar { display: flex; height: 6px; margin: 22px 0 0; background: #030610; }
   .bar i { display: block; height: 100%; }
   .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
   .status { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
@@ -185,7 +185,7 @@ function statusText(s) {
 
 function drawChart(topics) {
   Chart.defaults.font.family = '"JetBrains Mono", monospace';
-  Chart.defaults.color = "#8a94a6";
+  Chart.defaults.color = "#7f9cc4";
   const sorted = topics.slice().sort((a, b) => a.avg_score - b.avg_score);
   new Chart(document.getElementById("chart"), {
     type: "bar",
@@ -197,8 +197,8 @@ function drawChart(topics) {
       indexAxis: "y",
       plugins: { legend: { display: false } },
       scales: {
-        x: { min: -1, max: 1, grid: { color: "#24473a" }, ticks: { color: "#8a94a6" } },
-        y: { grid: { display: false }, ticks: { color: "#e6e9ef" } }
+        x: { min: -1, max: 1, grid: { color: "#17325a" }, ticks: { color: "#7f9cc4" } },
+        y: { grid: { display: false }, ticks: { color: "#cfe6ff" } }
       }
     }
   });
