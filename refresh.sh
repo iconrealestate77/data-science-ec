@@ -19,8 +19,10 @@ python collectors/news.py || { echo "news collector failed"; exit 1; }
 python -c "import json,sys; sys.exit(0 if json.load(open('data/news.json'))['count'] >= 50 else 1)" || { echo "too few news items, stopping so good data is not overwritten"; exit 1; }
 python collectors/sentiment.py || { echo "sentiment step failed"; exit 1; }
 python collectors/history.py || { echo "history step failed"; exit 1; }
+python -m agents.run_team || echo "briefing step failed - continuing with the data update"
 cp data/sentiment.json dashboard/sentiment.json
-git add data dashboard
+mkdir -p briefings
+git add data dashboard briefings
 if git diff --cached --quiet; then
   echo "no changes to commit"
 else

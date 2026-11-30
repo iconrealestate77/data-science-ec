@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-30",
+  "generated": "2026-11-30T05:54:54.194932+00:00",
+  "data": {
+    "weekly_question": "How will you make my street safer, and how will I know it worked?",
+    "actions": [
+      "Record a 60-second answer to: How will you make my street safer, and how will I know it worked? (topic: inseguridad)",
+      "Record a 60-second answer to: How will you keep the lights on, and who pays for it? (topic: energía apagones)",
+      "Luis Felipe Tillería does not appear in any of the headlines analysed. Plan one earned-media move (a radio interview or an opinion piece) tied to the top worry.",
+      "No polls for 2029 yet. When one is published, add it with: python collectors/polls.py add"
+    ],
+    "agents": {
+      "news_monitor": {
+        "agent": "news_monitor",
+        "role": "Reads the latest headlines and finds what people are hearing about",
+        "ok": true,
+        "needs_approval": false,
+        "notes": [],
+        "data": {
+          "headlines": 607,
+          "overall_tone": -0.238,
+          "worries": [
+            {
+              "topic": "inseguridad",
+              "negative": 65,
+              "total": 100,
+              "share_negative": 0.65,
+              "avg_score": -0.497,
+              "question": "How will you make my street safer, and how will I know it worked?"
+            },
+            {
+              "topic": "energía apagones",
+              "negative": 56,
+              "total": 100,
+              "share_negative": 0.56,
+              "avg_score": -0.474,
+              "question": "How will you keep the lights on, and who pays for it?"
+            },
+            {
+              "topic": "corrupción",
+              "negative": 47,
+              "total": 99,
+              "share_negative": 0.47,
+              "avg_score": -0.383,
+              "question": "What will you do so public money is not stolen, and how can citizens check?"
+            }
+          ],
+          "movers": [],
+          "trend_note": "First snapshot saved. Trends appear after the next refresh."
+        }
+      },
+      "candidate_watch": {
+        "agent": "candidate_watch",
+        "role": "Counts who is mentioned in the headlines and flags negative stories about our candidate",
+        "ok": true,
+        "needs_approval": false,
+        "notes": [],
+        "data": {
+          "people": [
+            {
+              "name": "Daniel Noboa",
+              "headlines": 44,
+              "share": 0.0725,
+              "avg_tone": -0.407,
+              "ours": false
+            },
+            {
+              "name": "Luisa González",
+              "headlines": 0,
+              "share": 0.0,
+              "avg_tone": null,
+              "ours": false
+            },
+            {
+              "name": "Leonidas Iza",
+              "headlines": 0,
+              "share": 0.0,
+              "avg_tone": null,
+              "ours": false
+            },
+            {
+              "name": "Jan Topic",
+              "headlines": 0,
+              "share": 0.0,
+              "avg_tone": null,
+              "ours": false
+            },
+            {
+              "name": "Luis Felipe Tillería",
+              "headlines": 0,
+              "share": 0.0,
+              "avg_tone": null,
+              "ours": true
+            }
+          ],
+          "ours_latest": [],
+          "flags": []
+        }
+      },
+      "poll_watch": {
+        "agent": "poll_watch",
+        "role": "Reads the poll file and reports the latest numbers for the next election",
+        "ok": true,
+        "needs_approval": false,
+        "notes": [
+          "No polls for 2029 have been added yet."
+        ],
+        "data": {
+          "election": "2029",
+          "latest": null
+        }
+      }
+    }
+  }
+}
