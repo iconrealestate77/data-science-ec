@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-30",
-  "generated": "2026-11-30T05:54:54.194932+00:00",
+  "date": "2026-12-03",
+  "generated": "2026-12-03T05:02:27.253761+00:00",
   "data": {
     "weekly_question": "How will you make my street safer, and how will I know it worked?",
     "actions": [
@@ -17,36 +17,45 @@
         "needs_approval": false,
         "notes": [],
         "data": {
-          "headlines": 607,
-          "overall_tone": -0.238,
+          "headlines": 617,
+          "overall_tone": -0.205,
           "worries": [
             {
               "topic": "inseguridad",
-              "negative": 65,
-              "total": 100,
-              "share_negative": 0.65,
-              "avg_score": -0.497,
+              "negative": 33,
+              "total": 47,
+              "share_negative": 0.7,
+              "avg_score": -0.561,
               "question": "How will you make my street safer, and how will I know it worked?"
             },
             {
               "topic": "energía apagones",
-              "negative": 56,
-              "total": 100,
-              "share_negative": 0.56,
-              "avg_score": -0.474,
+              "negative": 29,
+              "total": 57,
+              "share_negative": 0.51,
+              "avg_score": -0.486,
               "question": "How will you keep the lights on, and who pays for it?"
             },
             {
               "topic": "corrupción",
-              "negative": 47,
-              "total": 99,
-              "share_negative": 0.47,
-              "avg_score": -0.383,
+              "negative": 48,
+              "total": 100,
+              "share_negative": 0.48,
+              "avg_score": -0.387,
               "question": "What will you do so public money is not stolen, and how can citizens check?"
             }
           ],
-          "movers": [],
-          "trend_note": "First snapshot saved. Trends appear after the next refresh."
+          "movers": [
+            {
+              "topic": "salud",
+              "change": -0.227
+            },
+            {
+              "topic": "educación",
+              "change": -0.136
+            }
+          ],
+          "trend_note": "Compared with the snapshot of 2026-11-29."
         }
       },
       "candidate_watch": {
@@ -59,9 +68,9 @@
           "people": [
             {
               "name": "Daniel Noboa",
-              "headlines": 44,
-              "share": 0.0725,
-              "avg_tone": -0.407,
+              "headlines": 41,
+              "share": 0.0665,
+              "avg_tone": -0.346,
               "ours": false
             },
             {
