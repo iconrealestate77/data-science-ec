@@ -23,3 +23,9 @@ date,topic,total,negative,neutral,positive,avg_score
 2026-12-06,salud Ecuador,97,21,74,2,-0.067
 2026-12-06,economía Ecuador,100,19,69,12,-0.037
 2026-12-06,empleo Ecuador,95,19,67,9,-0.02
+2026-12-09,energía apagones Ecuador,100,58,42,0,-0.485
+2026-12-09,corrupción Ecuador,100,47,53,0,-0.381
+2026-12-09,elecciones Ecuador,100,15,84,1,-0.128
+2026-12-09,salud Ecuador,100,25,73,2,-0.104
+2026-12-09,educación Ecuador,98,26,60,12,-0.098
+2026-12-09,economía Ecuador,100,18,67,15,0.001
