@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-15",
-  "generated": "2026-12-15T05:02:15.721401+00:00",
+  "date": "2026-12-18",
+  "generated": "2026-12-18T05:03:29.793161+00:00",
   "data": {
     "weekly_question": "How will you keep the lights on, and who pays for it?",
     "actions": [
       "Record a 60-second answer to: How will you keep the lights on, and who pays for it? (topic: energía apagones)",
-      "Record a 60-second answer to: What will you do so public money is not stolen, and how can citizens check? (topic: corrupción)",
+      "Record a 60-second answer to: How will you make my street safer, and how will I know it worked? (topic: inseguridad)",
       "Luis Felipe Tillería does not appear in any of the headlines analysed. Plan one earned-media move (a radio interview or an opinion piece) tied to the top worry.",
       "No polls for 2029 yet. When one is published, add it with: python collectors/polls.py add"
     ],
@@ -17,36 +17,36 @@
         "needs_approval": false,
         "notes": [],
         "data": {
-          "headlines": 690,
-          "overall_tone": -0.171,
+          "headlines": 789,
+          "overall_tone": -0.208,
           "worries": [
             {
               "topic": "energía apagones",
-              "negative": 58,
+              "negative": 60,
               "total": 100,
-              "share_negative": 0.58,
-              "avg_score": -0.484,
+              "share_negative": 0.6,
+              "avg_score": -0.498,
               "question": "How will you keep the lights on, and who pays for it?"
             },
             {
-              "topic": "corrupción",
-              "negative": 46,
+              "topic": "inseguridad",
+              "negative": 60,
               "total": 100,
-              "share_negative": 0.46,
-              "avg_score": -0.369,
-              "question": "What will you do so public money is not stolen, and how can citizens check?"
+              "share_negative": 0.6,
+              "avg_score": -0.462,
+              "question": "How will you make my street safer, and how will I know it worked?"
             },
             {
-              "topic": "elecciones",
-              "negative": 13,
+              "topic": "corrupción",
+              "negative": 45,
               "total": 100,
-              "share_negative": 0.13,
-              "avg_score": -0.139,
-              "question": "Why should I trust you, and what makes you different?"
+              "share_negative": 0.45,
+              "avg_score": -0.368,
+              "question": "What will you do so public money is not stolen, and how can citizens check?"
             }
           ],
           "movers": [],
-          "trend_note": "Compared with the snapshot of 2026-12-12."
+          "trend_note": "Compared with the snapshot of 2026-12-15."
         }
       },
       "candidate_watch": {
@@ -59,16 +59,16 @@
           "people": [
             {
               "name": "Daniel Noboa",
-              "headlines": 38,
-              "share": 0.0551,
-              "avg_tone": -0.21,
+              "headlines": 62,
+              "share": 0.0786,
+              "avg_tone": -0.354,
               "ours": false
             },
             {
               "name": "Luisa González",
-              "headlines": 1,
-              "share": 0.0014,
-              "avg_tone": -0.28,
+              "headlines": 2,
+              "share": 0.0025,
+              "avg_tone": -0.333,
               "ours": false
             },
             {
