@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-18",
-  "generated": "2026-12-18T05:03:29.793161+00:00",
+  "date": "2026-12-21",
+  "generated": "2026-12-21T05:02:46.188442+00:00",
   "data": {
     "weekly_question": "How will you keep the lights on, and who pays for it?",
     "actions": [
@@ -17,36 +17,36 @@
         "needs_approval": false,
         "notes": [],
         "data": {
-          "headlines": 789,
-          "overall_tone": -0.208,
+          "headlines": 787,
+          "overall_tone": -0.224,
           "worries": [
             {
               "topic": "energía apagones",
-              "negative": 60,
+              "negative": 64,
               "total": 100,
-              "share_negative": 0.6,
-              "avg_score": -0.498,
+              "share_negative": 0.64,
+              "avg_score": -0.53,
               "question": "How will you keep the lights on, and who pays for it?"
             },
             {
               "topic": "inseguridad",
-              "negative": 60,
+              "negative": 62,
               "total": 100,
-              "share_negative": 0.6,
-              "avg_score": -0.462,
+              "share_negative": 0.62,
+              "avg_score": -0.486,
               "question": "How will you make my street safer, and how will I know it worked?"
             },
             {
               "topic": "corrupción",
-              "negative": 45,
+              "negative": 47,
               "total": 100,
-              "share_negative": 0.45,
-              "avg_score": -0.368,
+              "share_negative": 0.47,
+              "avg_score": -0.364,
               "question": "What will you do so public money is not stolen, and how can citizens check?"
             }
           ],
           "movers": [],
-          "trend_note": "Compared with the snapshot of 2026-12-15."
+          "trend_note": "Compared with the snapshot of 2026-12-18."
         }
       },
       "candidate_watch": {
@@ -59,9 +59,9 @@
           "people": [
             {
               "name": "Daniel Noboa",
-              "headlines": 62,
-              "share": 0.0786,
-              "avg_tone": -0.354,
+              "headlines": 66,
+              "share": 0.0839,
+              "avg_tone": -0.353,
               "ours": false
             },
             {
