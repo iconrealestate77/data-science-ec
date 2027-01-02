@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30",
-  "generated": "2026-12-30T05:04:53.429594+00:00",
+  "date": "2027-01-02",
+  "generated": "2027-01-02T05:01:43.787956+00:00",
   "data": {
     "weekly_question": "How will you keep the lights on, and who pays for it?",
     "actions": [
@@ -17,8 +17,8 @@
         "needs_approval": false,
         "notes": [],
         "data": {
-          "headlines": 782,
-          "overall_tone": -0.221,
+          "headlines": 781,
+          "overall_tone": -0.222,
           "worries": [
             {
               "topic": "energía apagones",
@@ -30,23 +30,23 @@
             },
             {
               "topic": "inseguridad",
-              "negative": 58,
+              "negative": 59,
               "total": 100,
-              "share_negative": 0.58,
-              "avg_score": -0.431,
+              "share_negative": 0.59,
+              "avg_score": -0.45,
               "question": "How will you make my street safer, and how will I know it worked?"
             },
             {
               "topic": "corrupción",
-              "negative": 49,
-              "total": 98,
-              "share_negative": 0.5,
-              "avg_score": -0.383,
+              "negative": 47,
+              "total": 99,
+              "share_negative": 0.47,
+              "avg_score": -0.372,
               "question": "What will you do so public money is not stolen, and how can citizens check?"
             }
           ],
           "movers": [],
-          "trend_note": "Compared with the snapshot of 2026-12-27."
+          "trend_note": "Compared with the snapshot of 2026-12-30."
         }
       },
       "candidate_watch": {
@@ -59,9 +59,9 @@
           "people": [
             {
               "name": "Daniel Noboa",
-              "headlines": 59,
-              "share": 0.0754,
-              "avg_tone": -0.292,
+              "headlines": 62,
+              "share": 0.0794,
+              "avg_tone": -0.274,
               "ours": false
             },
             {
